@@ -13,7 +13,12 @@ library;
 
 import 'dart:io';
 
-const _markdownFiles = ['README.md', 'example/example.md'];
+const _markdownFiles = [
+  'README.md',
+  'doc/first_animation.md',
+  'doc/reference.md',
+  'example/example.md',
+];
 
 void main() {
   for (final path in _markdownFiles) {

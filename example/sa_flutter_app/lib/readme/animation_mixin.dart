@@ -1,34 +1,31 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
-class MyWidget extends StatefulWidget {
-  const MyWidget({super.key});
+class Creature extends StatefulWidget {
+  const Creature({super.key});
 
   @override
-  _MyWidgetState createState() => _MyWidgetState();
+  State<Creature> createState() => _CreatureState();
 }
 
-// Add AnimationMixin
-class _MyWidgetState extends State<MyWidget> with AnimationMixin {
-  late Animation<double> size;
+// #begin
+class _CreatureState extends State<Creature> with AnimationMixin {
+  late final breath = createController();
+  late final blink = createController();
 
   @override
   void initState() {
-    // The AnimationController instance `controller` is already wired up.
-    // Just connect it to the tweens.
-    size = Tween<double>(begin: 0.0, end: 200.0).animate(controller);
-
-    controller.play(); // start the animation playback
-
     super.initState();
+    breath.mirror(duration: const Duration(milliseconds: 1600));
+    blink.loop(duration: const Duration(milliseconds: 2300));
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size.value, // use animated value
-      height: size.value,
-      color: Colors.red,
+    return Transform.scale(
+      scale: 1 + breath.value * 0.1,
+      child: Opacity(opacity: 1 - blink.value, child: const FlutterLogo()),
     );
   }
 }
+// #end

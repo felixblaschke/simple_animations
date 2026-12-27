@@ -27,7 +27,7 @@ jobs:
       - name: Check generated Markdown
         run: |
           dart run tool/update_readme.dart
-          git diff --exit-code README.md example/example.md
+          git diff --exit-code README.md doc example/example.md
 
       - name: Run tests
         run: flutter test
