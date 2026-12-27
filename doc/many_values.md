@@ -124,6 +124,13 @@ You know [curves](natural_movement.md) already. Here every scene can have its ow
 <!-- #code ../example/sa_flutter_app/lib/doc/many_values/curves.dart -->
 ```dart
 ..scene(duration: const Duration(seconds: 1), curve: Curves.easeOutBack)
+    .tween('size', Tween(begin: 40.0, end: 120.0))
+    .tween(
+      'color',
+      ColorTween(begin: Colors.tealAccent, end: Colors.purpleAccent),
+    )
+    .thenFor(duration: const Duration(seconds: 1), curve: Curves.easeInOut)
+    .tween('angle', Tween(begin: 0.0, end: pi));
 ```
 <!-- // end of #code -->
 
