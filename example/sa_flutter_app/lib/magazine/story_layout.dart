@@ -1,8 +1,9 @@
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 import '../brand.dart';
-import 'flip_pager.dart';
+import 'pager.dart';
 import 'source_code.dart';
 
 /// Page layout for a story: a big [stage] next to the text and the [controls].
@@ -134,7 +135,7 @@ class _StoryLayoutState extends State<StoryLayout> {
             _LinkButton(
               icon: Icons.menu_book,
               label: 'All stories',
-              onPressed: () => FlipPager.of(context).flipTo(0),
+              onPressed: () => Pager.of(context).openPage(0),
             ),
           ],
         ),
@@ -178,29 +179,38 @@ class const _CodePanel({
       builder: (context, value, child) => value == 1
           ? const SizedBox.shrink()
           : FractionalTranslation(translation: Offset(0, value), child: child),
-      child: Material(
-        color: brandDark,
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: .stretch,
-            children: [
-              Align(
-                alignment: .centerRight,
-                child: Padding(
-                  padding: const .all(12),
-                  child: IconButton(
-                    tooltip: 'Close the code',
-                    color: Colors.white,
-                    icon: const Icon(Icons.close),
-                    onPressed: onClose,
+      child: _keepScrolling(
+        child: Material(
+          color: brandDark,
+          child: SafeArea(
+            child: Column(
+              crossAxisAlignment: .stretch,
+              children: [
+                Align(
+                  alignment: .centerRight,
+                  child: Padding(
+                    padding: const .all(12),
+                    child: IconButton(
+                      tooltip: 'Close the code',
+                      color: Colors.white,
+                      icon: const Icon(Icons.close),
+                      onPressed: onClose,
+                    ),
                   ),
                 ),
-              ),
-              Expanded(child: SourceCode(asset: sourceAsset)),
-            ],
+                Expanded(child: SourceCode(asset: sourceAsset)),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+
+  /// Scrolling long lines sideways must not turn the page behind the code.
+  Widget _keepScrolling({required Widget child}) => Listener(
+    onPointerSignal: (event) =>
+        GestureBinding.instance.pointerSignalResolver.register(event, (_) {}),
+    child: GestureDetector(onHorizontalDragUpdate: (_) {}, child: child),
+  );
 }

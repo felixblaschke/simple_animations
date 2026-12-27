@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../brand.dart';
 import '../stories/stories.dart';
 import 'cover.dart';
-import 'flip_pager.dart';
+import 'pager.dart';
 
 /// A magazine about Simple Animations: a cover, followed by one page per story.
 class const Magazine({required final VoidCallback onReplayIntro, super.key})
@@ -13,17 +13,17 @@ class const Magazine({required final VoidCallback onReplayIntro, super.key})
 }
 
 class _MagazineState extends State<Magazine> {
-  // Keep the page widgets, so that flipping does not rebuild their animations
+  // Keep the page widgets, so that turning a page does not rebuild their animations
   late final _pages = [
-    FlipPage(
+    MagazinePage(
       title: 'Cover',
       color: brandDark,
       child: Cover(onReplayIntro: () => widget.onReplayIntro()),
     ),
     for (final story in stories)
-      FlipPage(title: story.title, color: story.color, child: story.page),
+      MagazinePage(title: story.title, color: story.color, child: story.page),
   ];
 
   @override
-  Widget build(BuildContext context) => FlipPager(pages: _pages);
+  Widget build(BuildContext context) => Pager(pages: _pages);
 }

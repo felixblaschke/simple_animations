@@ -3,7 +3,7 @@ import 'package:simple_animations/simple_animations.dart';
 
 import '../brand.dart';
 
-/// Lets the reader flip the pages with a click: to the previous page, to the
+/// Lets the reader turn the pages with a click: to the previous page, to the
 /// next page or to any other one.
 class const PageBar({
   required final List<String> titles,
@@ -82,7 +82,7 @@ class const PageBar({
       tooltip: 'Previous page: $title',
       onTap: () => onOpenPage(currentPage - 1),
       children: [
-        const Icon(Icons.keyboard_arrow_up),
+        const Icon(Icons.keyboard_arrow_left),
         if (showsTitle) Text(title),
       ],
     );
@@ -91,7 +91,7 @@ class const PageBar({
   Widget _buildNext({required bool showsTitle}) {
     if (currentPage == titles.length - 1) return const SizedBox(width: _height);
 
-    const icon = Icon(Icons.keyboard_arrow_down);
+    const icon = Icon(Icons.keyboard_arrow_right);
     final title = titles[currentPage + 1];
     return _TurnButton(
       tooltip: 'Next page: $title',
@@ -133,7 +133,7 @@ class const _Nudge({required final Widget child}) extends StatelessWidget {
     duration: const Duration(milliseconds: 600),
     curve: Curves.easeInOut,
     builder: (context, value, child) =>
-        Transform.translate(offset: Offset(0, value), child: child),
+        Transform.translate(offset: Offset(value, 0), child: child),
     child: child,
   );
 }

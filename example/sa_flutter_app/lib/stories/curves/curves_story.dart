@@ -30,7 +30,7 @@ class _CurvesStoryState extends State<CurvesStory> {
 
   @override
   Widget build(BuildContext context) {
-    // Delays also run out while the page is still flipping. That is why the
+    // Delays also run out while the page is still moving. That is why the
     // squares start over as soon as the page is completely visible.
     _wasVisible |= TickerMode.valuesOf(context).enabled;
 

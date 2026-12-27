@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../brand.dart';
 import '../stories/stories.dart';
 import 'cover_art.dart';
-import 'flip_pager.dart';
+import 'pager.dart';
 
 /// First page of the magazine.
 class const Cover({required final VoidCallback onReplayIntro, super.key})
@@ -95,7 +95,7 @@ class const _Teaser({
     final color = story.color == brandDark ? Colors.white : story.color;
 
     return InkWell(
-      onTap: () => FlipPager.of(context).flipTo(page),
+      onTap: () => Pager.of(context).openPage(page),
       child: Padding(
         padding: const .symmetric(vertical: 6),
         child: Row(
