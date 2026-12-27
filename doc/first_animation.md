@@ -173,4 +173,4 @@ The type changed as well: the value is a `Color?` now. The question mark is ther
 
 ![Play stops at the end, loop starts over, mirror goes back](images/play_loop_mirror.gif)
 
-Want more? The [reference](reference.md) shows every feature, for example [curves](reference.md#non-linear-motion) that make a movement feel natural.
+Next: [natural movement](natural_movement.md) makes your animation feel alive.

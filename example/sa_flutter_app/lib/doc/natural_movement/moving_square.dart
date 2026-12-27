@@ -13,7 +13,7 @@ class MovingSquare extends StatelessWidget {
       curve: Curves.easeInOut, // starts and stops gently
       builder: (context, value, child) {
         return Transform.translate(
-          offset: Offset(value, 0), // moves to the left and right
+          offset: Offset(value, 0), // moves it to the side
           child: Container(width: 60, height: 60, color: Colors.tealAccent),
         );
       },

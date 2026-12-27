@@ -16,7 +16,7 @@
 - Fix README examples for `MovieTween` that failed because of missing durations.
 - Rework the example app into an interactive magazine that lets you explore the features of the package. It is also available [on the web](https://felixblaschke.github.io/simple_animations/).
 - Reduce the download size of the package from 4 MB to less than 50 KB by leaving out images and the example app.
-- Shorten the README and add a [step by step guide](https://github.com/felixblaschke/simple_animations/blob/main/doc/first_animation.md) for your first animation. The details moved to the [reference](https://github.com/felixblaschke/simple_animations/blob/main/doc/reference.md).
+- Shorten the README and add an illustrated [step by step guide](https://github.com/felixblaschke/simple_animations/blob/main/doc/first_animation.md) in six chapters. The details moved to the [reference](https://github.com/felixblaschke/simple_animations/blob/main/doc/reference.md).
 - Rework all tests to be driven by use cases, based on the behavior promised by README and API documentation.
 
 ## 5.3.0

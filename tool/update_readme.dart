@@ -16,6 +16,11 @@ import 'dart:io';
 const _markdownFiles = [
   'README.md',
   'doc/first_animation.md',
+  'doc/natural_movement.md',
+  'doc/playback.md',
+  'doc/many_values.md',
+  'doc/independent_animations.md',
+  'doc/polish.md',
   'doc/reference.md',
   'example/example.md',
 ];

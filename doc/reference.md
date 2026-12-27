@@ -2,7 +2,14 @@
 
 # Reference
 
-Every feature in detail. New here? Start with [your first animation](first_animation.md).
+Every feature in detail. New here? The guide explains them step by step:
+
+1. [Your first animation](first_animation.md)
+2. [Natural movement](natural_movement.md)
+3. [Take control](playback.md)
+4. [Animate many values](many_values.md)
+5. [Independent animations](independent_animations.md)
+6. [Polish the details](polish.md)
 
 <!-- #toc -->
 ## Table of Contents

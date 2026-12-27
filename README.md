@@ -59,7 +59,7 @@ return LoopAnimationBuilder<double>(
 ```
 <!-- // end of #code -->
 
-[More about builder widgets](doc/reference.md#animation-builder)
+[More about builder widgets](doc/playback.md)
 
 ### Animate many values: MovieTween
 
@@ -80,7 +80,7 @@ final flight = MovieTween()
 ```
 <!-- // end of #code -->
 
-[More about MovieTween](doc/reference.md#movie-tween)
+[More about MovieTween](doc/many_values.md)
 
 ### Run independent animations: AnimationMixin
 
@@ -112,7 +112,7 @@ class _CreatureState extends State<Creature> with AnimationMixin {
 ```
 <!-- // end of #code -->
 
-[More about AnimationMixin](doc/reference.md#animation-mixin)
+[More about AnimationMixin](doc/independent_animations.md)
 
 ### Polish the details: developer tools
 
@@ -142,11 +142,21 @@ return AnimationDeveloperTools(
 ```
 <!-- // end of #code -->
 
-[More about the developer tools](doc/reference.md#animation-developer-tools)
+[More about the developer tools](doc/polish.md)
 
 ## Learn more
 
-- [Your first animation](doc/first_animation.md): understand how animations work, with lots of pictures
+The guide explains everything step by step, with lots of pictures:
+
+1. [Your first animation](doc/first_animation.md): how an animation works
+2. [Natural movement](doc/natural_movement.md): curves, delays and children
+3. [Take control](doc/playback.md): repeat, reverse and react to taps
+4. [Animate many values](doc/many_values.md): scenes on one timeline
+5. [Independent animations](doc/independent_animations.md): several rhythms in one widget
+6. [Polish the details](doc/polish.md): developer tools and common problems
+
+Looking for something else?
+
 - [Reference](doc/reference.md): every feature in detail
 - [Examples](example/example.md): complete widgets to copy
 - [Interactive magazine](https://felixblaschke.github.io/simple_animations/): play with everything in your browser
