@@ -83,12 +83,16 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
       final isFrameDue = lastUpdateEmitted.isBefore(
         now.subtract(Duration(milliseconds: frameTimeMs)),
       );
-      // Never skip the final frame, otherwise the animation would stop short of
-      // its end.
-      if (isFrameDue || !controller.isAnimating) {
+      if (isFrameDue) {
         lastUpdateEmitted = DateTime.now();
         setState(() {});
       }
+    });
+
+    // Never skip the final frame, otherwise the animation would stop short of
+    // its end.
+    controller.addStatusListener((status) {
+      if (!status.isAnimating) setState(() {});
     });
   }
 

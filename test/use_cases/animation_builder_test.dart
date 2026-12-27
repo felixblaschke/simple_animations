@@ -213,6 +213,21 @@ void main() {
       expect(shownValue(tester), isAbout(0.5));
     });
 
+    testWidgets('starts immediately when the delay gets removed', (
+      tester,
+    ) async {
+      await tester.pumpWidget(play(delay: oneSecond * 10));
+      await tester.pump(oneSecond);
+      expect(shownValue(tester), 0.0);
+
+      await tester.pumpWidget(play());
+      await tester.pump(ms(500));
+      expect(shownValue(tester), isAbout(0.5));
+
+      await tester.pump(oneSecond * 10);
+      expect(shownValue(tester), 1.0);
+    });
+
     testWidgets('can be removed while waiting for the delay', (tester) async {
       await tester.pumpWidget(play(delay: oneSecond));
       await tester.pumpWidget(const SizedBox());
@@ -303,6 +318,45 @@ void main() {
       await tester.pumpWidget(mirror());
       await tester.pump(ms(200));
       expect(shownValue(tester), isAbout(0.4));
+    });
+
+    for (final (direction, start, before, after) in [
+      ('forth', 400, 0.4, 0.6),
+      ('back', 1400, 0.6, 0.4),
+    ]) {
+      testWidgets('keeps its pace on the way $direction when the duration '
+          'changes to zero', (tester) async {
+        await tester.pumpWidget(mirror());
+        await tester.pump(ms(start));
+        expect(shownValue(tester), isAbout(before));
+
+        await tester.pumpWidget(mirror(duration: Duration.zero));
+        await tester.pump(ms(200));
+        expect(shownValue(tester), isAbout(after));
+
+        await tester.pump(oneSecond * 2);
+        expect(shownValue(tester), isAbout(after));
+
+        await tester.pumpWidget(mirror());
+        await tester.pump(oneSecond * 2);
+        expect(shownValue(tester), isAbout(after));
+      });
+    }
+
+    testWidgets('turns around when the duration changes to zero while it '
+        'adapts to a new duration', (tester) async {
+      await tester.pumpWidget(mirror());
+      await tester.pump(ms(1400));
+      await tester.pumpWidget(mirror(duration: oneSecond * 2));
+      await tester.pumpWidget(mirror(duration: Duration.zero));
+
+      // The way back takes 1.2 seconds.
+      await tester.pump(ms(600));
+      expect(shownValue(tester), isAbout(0.3));
+      await tester.pump(ms(600));
+      await tester.pump(ms(1));
+      await tester.pump(oneSecond);
+      expect(shownValue(tester), closeTo(0.5, 0.01));
     });
   });
 }

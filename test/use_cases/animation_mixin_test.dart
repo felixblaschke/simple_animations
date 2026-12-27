@@ -81,6 +81,30 @@ void main() {
       expect(updates, inInclusiveRange(2, 8));
     });
 
+    testWidgets('limits the frame rate when the value is changed by hand', (
+      tester,
+    ) async {
+      late AnimationController controller;
+      var builds = 0;
+      await tester.pumpWidget(
+        MixinWidget(
+          init: (state) => controller = state.createController(fps: 1),
+          value: () {
+            builds++;
+            return controller.value;
+          },
+        ),
+      );
+      builds = 0;
+
+      // For example, while the user drags something.
+      for (var i = 1; i <= 20; i++) {
+        controller.value = i / 100;
+        await tester.pump();
+      }
+      expect(builds, 1);
+    });
+
     testWidgets('lets unbounded controllers leave the default range', (
       tester,
     ) async {

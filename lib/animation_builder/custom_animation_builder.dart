@@ -176,17 +176,23 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
 
   @override
   void didUpdateWidget(CustomAnimationBuilder<T> oldWidget) {
-    /// Duration might have changed, so update the [AnimationController]
-    _controller.duration = widget.duration;
+    /// Duration might have changed, so update the [AnimationController].
+    /// Mirroring is impossible with a duration of zero, so it keeps its pace.
+    final previousDuration = _controller.duration;
+    if (widget.control != .mirror || widget.duration != .zero) {
+      _controller.duration = widget.duration;
+    }
 
     /// Rebuild the animation because the [tween] and [curve] might have
     /// changed.
     _buildAnimation();
 
-    /// Keep waiting for the delay. Only a changed [control] takes effect
-    /// immediately and replaces the delayed instruction.
+    /// Keep waiting for the delay, unless it was removed or there is a new
+    /// [control]. Both take effect immediately.
     final isWaiting = _delayTimer?.isActive ?? false;
-    if (isWaiting && widget.control == oldWidget.control) {
+    if (isWaiting &&
+        widget.delay != .zero &&
+        widget.control == oldWidget.control) {
       super.didUpdateWidget(oldWidget);
       return;
     }
@@ -200,7 +206,7 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
     if (wasMirroring &&
         _isControlSetToMirror &&
         !widget.developerMode &&
-        widget.duration != oldWidget.duration) {
+        _controller.duration != previousDuration) {
       _applyDurationToMirror();
     }
 

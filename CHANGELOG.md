@@ -12,6 +12,7 @@
 - Fix `AnimationDeveloperTools` accessing the `AnimationController` of an already removed animation.
 - Fix `AnimationDeveloperTools` toolbar overflowing in narrow spaces.
 - Raise minimum versions to match `material_ui` (`sdk: ^3.13.0` and `flutter: >=3.47.0`).
+- `material_ui` depends on `intl: ^0.20.2`. If your app uses an older version of `intl`, you need to upgrade it.
 - Fix ambiguous links in the README table of contents.
 - Fix README examples for `MovieTween` that failed because of missing durations.
 - Rework the example app into an interactive magazine that lets you explore the features of the package. It is also available [on the web](https://felixblaschke.github.io/simple_animations/).
