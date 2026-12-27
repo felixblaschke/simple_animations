@@ -1,2 +1,3 @@
 - The code examples and tables of contents in `README.md` and `example/example.md` are generated. Do not edit them by hand: change the embedded Dart files in `example/` or the headlines, then run `dart run tool/update_readme.dart`. The comment at the top of the script explains the `#code`, `#toc`, `#begin` and `#end` markers.
 - Run `dart format` after editing Dart files, especially before running `tool/update_readme.dart`.
+- Keep `CHANGELOG.md` up to date: add every change that affects users of the package to the entry of the upcoming version.

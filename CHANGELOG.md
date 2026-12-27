@@ -1,3 +1,10 @@
+## 5.4.0
+
+- Migrate from the deprecated `package:flutter/material.dart` to `material_ui`, which is now a dependency.
+- Fix `AnimationDeveloperTools` failing with "No Material widget found" in apps using `material_ui`.
+- Raise minimum versions to match `material_ui` (`sdk: ^3.13.0` and `flutter: >=3.47.0`).
+- Fix ambiguous links in the README table of contents.
+
 ## 5.3.0
 
 - Align project constraints with the latest Flutter release baseline. (`sdk: ^3.12.0`, `flutter: >=3.44.0` and `flutter_lints` `^6.0.0`).
