@@ -114,6 +114,10 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
   /// prevent the animation from being mirror again, if the widget is rebuilt.
   var _isControlSetToMirror = false;
 
+  /// Tracks if the animation plays its way back with a changed duration, before
+  /// it continues to mirror.
+  var _isFinishingMirrorReverse = false;
+
   /// Tracks if the animation is currently playing. This is used to properly
   /// send the [onStarted] and [onCompleted] callbacks.
   var _isPlaying = false;
@@ -182,9 +186,30 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
     _buildAnimation();
 
     /// Apply the control instruction because [control] might have changed.
+    final wasMirroring = _isControlSetToMirror;
     _applyControlInstruction();
 
+    /// A running mirror animation does not notice a changed duration.
+    if (wasMirroring &&
+        _isControlSetToMirror &&
+        !widget.developerMode &&
+        widget.duration != oldWidget.duration) {
+      _applyDurationToMirror();
+    }
+
     super.didUpdateWidget(oldWidget);
+  }
+
+  /// Continues mirroring from the current position with the current duration.
+  void _applyDurationToMirror() {
+    if (_controller.status == AnimationStatus.reverse) {
+      /// Mirroring always starts forward. To keep the direction, finish the way
+      /// back first. [_onAnimationStatus] continues mirroring afterwards.
+      _isFinishingMirrorReverse = true;
+      unawaited(_controller.reverse());
+    } else {
+      unawaited(_controller.mirror());
+    }
   }
 
   void _applyControlInstruction() async {
@@ -235,10 +260,21 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
     /// Reset mirror tracking if the control instruction is not mirror.
     if (widget.control != Control.mirror) {
       _isControlSetToMirror = false;
+      _isFinishingMirrorReverse = false;
     }
   }
 
   void _onAnimationStatus(AnimationStatus status) {
+    /// The way back of a mirror animation is finished: turn around. This is not
+    /// the end of the animation, so there is nothing to notify.
+    if (_isFinishingMirrorReverse &&
+        widget.control == Control.mirror &&
+        status == AnimationStatus.dismissed) {
+      _isFinishingMirrorReverse = false;
+      unawaited(_controller.mirror());
+      return;
+    }
+
     /// Expose the [AnimationStatusListener] from the [AnimationController].
     widget.animationStatusListener?.call(status);
 

@@ -27,6 +27,76 @@ void main() {
 
     expect(values, expectedValues1);
   });
+
+  testWidgets('MirrorAnimationBuilder applies a changed duration', (
+    WidgetTester tester,
+  ) async {
+    late double value;
+    Widget animation(Duration duration) => MirrorAnimationBuilder<double>(
+      duration: duration,
+      tween: Tween(begin: 0.0, end: 1.0),
+      builder: (context, animatedValue, child) {
+        value = animatedValue;
+        return const SizedBox();
+      },
+    );
+
+    await tester.pumpWidget(animation(const Duration(seconds: 1)));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(value, closeTo(0.2, 0.001));
+
+    await tester.pumpWidget(animation(const Duration(seconds: 10)));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(value, closeTo(0.3, 0.001));
+  });
+
+  testWidgets('Control.mirror keeps its direction if the duration changes', (
+    WidgetTester tester,
+  ) async {
+    late double value;
+    var completed = 0;
+    final statuses = <AnimationStatus>[];
+    Widget animation(Duration duration) => CustomAnimationBuilder<double>(
+      control: Control.mirror,
+      duration: duration,
+      tween: Tween(begin: 0.0, end: 1.0),
+      onCompleted: () => completed++,
+      animationStatusListener: statuses.add,
+      builder: (context, animatedValue, child) {
+        value = animatedValue;
+        return const SizedBox();
+      },
+    );
+
+    await tester.pumpWidget(animation(const Duration(seconds: 1)));
+    await tester.pump(const Duration(milliseconds: 1400));
+    expect(value, closeTo(0.6, 0.001));
+
+    // It is on the way back and continues to do so, but slower.
+    await tester.pumpWidget(animation(const Duration(seconds: 10)));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(value, closeTo(0.5, 0.001));
+
+    // It turns around at the beginning and mirrors with the new duration.
+    await tester.pump(const Duration(seconds: 5));
+    expect(value, closeTo(0.0, 0.001));
+    // The way back ends with the first frame after its duration.
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump(const Duration(seconds: 3));
+    expect(value, closeTo(0.3, 0.001));
+    await tester.pump(const Duration(seconds: 9));
+    expect(value, closeTo(0.8, 0.001));
+
+    expect(statuses, [
+      AnimationStatus.forward,
+      AnimationStatus.reverse,
+      AnimationStatus.forward,
+      AnimationStatus.reverse,
+    ]);
+    expect(completed, 0);
+  });
 }
 
 const expectedValues1 = [
