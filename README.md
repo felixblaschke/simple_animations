@@ -764,8 +764,16 @@ final width = MovieTweenProperty<double>();
 final color = MovieTweenProperty<Color?>();
 
 final tween = MovieTween()
-  ..tween<double>(width, Tween(begin: 0.0, end: 100.0))
-  ..tween<Color?>(color, ColorTween(begin: Colors.red, end: Colors.blue));
+  ..tween<double>(
+    width,
+    Tween(begin: 0.0, end: 100.0),
+    duration: const Duration(seconds: 1),
+  )
+  ..tween<Color?>(
+    color,
+    ColorTween(begin: Colors.red, end: Colors.blue),
+    duration: const Duration(seconds: 1),
+  );
 
 final movie = tween.transform(0.5);
 
@@ -907,7 +915,7 @@ You can use `tween()` to specify a tween for a single property.
 <!-- #code example/sa_flutter_app/lib/readme/movie_tween/animate1.dart -->
 ```dart
 final tween = MovieTween();
-final scene = tween.scene(end: const Duration(seconds: 1));
+final scene = tween.scene(duration: const Duration(seconds: 1));
 
 scene.tween('width', Tween(begin: 0.0, end: 100.0));
 scene.tween('color', ColorTween(begin: Colors.red, end: Colors.blue));

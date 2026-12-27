@@ -11,6 +11,7 @@
 - Fix `AnimationDeveloperTools` toolbar overflowing in narrow spaces.
 - Raise minimum versions to match `material_ui` (`sdk: ^3.13.0` and `flutter: >=3.47.0`).
 - Fix ambiguous links in the README table of contents.
+- Fix README examples for `MovieTween` that failed because of missing durations.
 - Rework the example app into an interactive magazine that lets you explore the features of the package.
 
 ## 5.3.0
