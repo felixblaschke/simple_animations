@@ -62,6 +62,10 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # The magazine shows the source code of its own demos.
+  assets:
+    - lib/stories/control/control_demo.dart
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
