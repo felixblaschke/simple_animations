@@ -5,6 +5,8 @@
 - Fix `MirrorAnimationBuilder` and `Control.mirror` ignoring a changed `duration` while the animation is running.
 - Fix animations with a limited frame rate (`fps`) stopping short of their final value.
 - Fix `delay` being skipped when the parent widget rebuilds.
+- Fix `onStarted` and `onCompleted` not being called when a stopped animation continues in the same direction.
+- Document that `onCompleted` is also called when the animation is stopped with `Control.stop`.
 - Fix `MovieTween` failing for scenes with a duration of zero.
 - Fix `AnimationDeveloperTools` resetting the selected speed on hot reload.
 - Fix `AnimationDeveloperTools` accessing the `AnimationController` of an already removed animation.

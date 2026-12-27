@@ -605,6 +605,9 @@ var widget = CustomAnimationBuilder<Color?>(
 
 You can react to the animation status by setting callbacks.
 
+- `onStarted` is called each time the animation starts playing. This includes continuing after it was stopped.
+- `onCompleted` is called when the animation is no longer playing, because it reached its end or it was stopped with `Control.stop`.
+
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/ca_lifecycle.dart -->
 ```dart
 import 'package:material_ui/material_ui.dart';
@@ -624,7 +627,7 @@ var widget = CustomAnimationBuilder<Color?>(
 ```
 <!-- // end of #code -->
 
-It's also possible to directly access the `AnimationStatusListener` of the internal `AnimationController`.
+It's also possible to directly access the `AnimationStatusListener` of the internal `AnimationController`. Use it to only react when the animation reaches its end.
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/animation_status.dart -->
 ```dart

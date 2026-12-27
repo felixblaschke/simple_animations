@@ -77,10 +77,15 @@ class CustomAnimationBuilder<T> extends StatefulWidget {
   /// Connects to the closest [AnimationDeveloperTools] in the widget tree.
   final bool developerMode;
 
-  /// Called when the animation starts.
+  /// Called when the animation starts playing. This includes continuing after
+  /// it was stopped.
   final VoidCallback? onStarted;
 
-  /// Called when the animation completes.
+  /// Called when the animation is no longer playing, because it reached its end
+  /// or it was stopped with [Control.stop].
+  ///
+  /// Use the [animationStatusListener] to only get notified about reaching the
+  /// end.
   final VoidCallback? onCompleted;
 
   /// Current execution command of the animation.
@@ -258,6 +263,12 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
       /// the animation from being mirrored again, if the widget is rebuilt.
       _isControlSetToMirror = true;
       unawaited(_controller.mirror());
+    }
+
+    /// Continuing a stopped animation in the same direction does not change its
+    /// [AnimationStatus]. That is why [_onAnimationStatus] does not notice it.
+    if (widget.control != Control.stop && _controller.isAnimating) {
+      _trackPlaybackStart();
     }
 
     /// Reset mirror tracking if the control instruction is not mirror.

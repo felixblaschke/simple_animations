@@ -4,10 +4,6 @@ import 'package:simple_animations/simple_animations.dart';
 
 const oneSecond = Duration(seconds: 1);
 
-/// Marks tests that describe promised behavior, which the package does not
-/// deliver yet. Run them with `flutter test --run-skipped`.
-const knownIssue = true;
-
 Duration ms(int milliseconds) => Duration(milliseconds: milliseconds);
 
 /// Matches animated values, ignoring rounding errors.
