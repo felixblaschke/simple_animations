@@ -71,6 +71,16 @@ flutter:
     - lib/stories/animation_mixin/creature_demo.dart
     - lib/stories/developer_tools/developer_tools_demo.dart
 
+  # Used by the web version, which only loads the regular Roboto otherwise.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: fonts/Roboto-Regular.ttf
+        - asset: fonts/Roboto-Bold.ttf
+          weight: 700
+        - asset: fonts/Roboto-Black.ttf
+          weight: 900
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

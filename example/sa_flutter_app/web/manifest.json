@@ -1,12 +1,12 @@
 {
-    "name": "sa_flutter_app",
-    "short_name": "sa_flutter_app",
+    "name": "simple animations",
+    "short_name": "simple animations",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#0B0A1F",
+    "theme_color": "#0B0A1F",
+    "description": "An interactive magazine about animations in Flutter, built with the simple_animations package.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

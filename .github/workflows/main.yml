@@ -58,7 +58,7 @@ jobs:
 
       - name: Build web version
         working-directory: example/sa_flutter_app
-        run: flutter build web --base-href /simple_animations/
+        run: flutter build web --base-href /simple_animations/ --no-web-resources-cdn
 
       - uses: actions/upload-pages-artifact@v5
         with:
