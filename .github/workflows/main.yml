@@ -14,13 +14,15 @@ jobs:
           channel: stable
 
       - name: Get dependencies
-        run: flutter pub get
+        run: |
+          flutter pub get
+          flutter pub get --directory example/sa_flutter_app
 
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed lib test tool
+        run: dart format --output=none --set-exit-if-changed lib test tool example
 
       - name: Analyze
-        run: flutter analyze lib test tool
+        run: flutter analyze
 
       - name: Check generated Markdown
         run: |
@@ -29,3 +31,39 @@ jobs:
 
       - name: Run tests
         run: flutter test
+
+  publish-example:
+    name: Publish example app to GitHub Pages
+    needs: tests
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    concurrency:
+      group: pages
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Build web version
+        working-directory: example/sa_flutter_app
+        run: flutter build web --base-href /simple_animations/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: example/sa_flutter_app/build/web
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
