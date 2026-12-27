@@ -52,6 +52,7 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
             Positioned.fill(
               child: AnimationControllerTransfer(
                 controllerProvider: _obtainController,
+                onControllerDisposed: _releaseController,
                 child: widget.child,
               ),
             ),
@@ -85,52 +86,57 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                                   : Expanded(flex: 1, child: _buildSlider()),
                               SizedBox(
                                 height: 50,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    _ToolbarButton(
-                                      onTap: _play,
-                                      icon: Icons.play_arrow,
-                                      active: play,
-                                    ),
-                                    _ToolbarButton(
-                                      onTap: () => _speed(2),
-                                      icon: Icons.fast_rewind,
-                                      active: currentDuration! > baseDuration!,
-                                    ),
-                                    Container(
-                                      alignment: Alignment.center,
-                                      width: 50,
-                                      child: Text(
-                                        '${_currentSpeedFactor()}x',
-                                        style: TextStyle(
-                                          color: Colors.white.withValues(
-                                            alpha: 0.7,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      _ToolbarButton(
+                                        onTap: _play,
+                                        icon: Icons.play_arrow,
+                                        active: play,
+                                      ),
+                                      _ToolbarButton(
+                                        onTap: () => _speed(2),
+                                        icon: Icons.fast_rewind,
+                                        active:
+                                            currentDuration! > baseDuration!,
+                                      ),
+                                      Container(
+                                        alignment: Alignment.center,
+                                        width: 50,
+                                        child: Text(
+                                          '${_currentSpeedFactor()}x',
+                                          style: TextStyle(
+                                            color: Colors.white.withValues(
+                                              alpha: 0.7,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    _ToolbarButton(
-                                      onTap: () => _speed(0.5),
-                                      icon: Icons.fast_forward,
-                                      active: currentDuration! < baseDuration!,
-                                    ),
-                                    Container(width: 32),
-                                    Transform.scale(
-                                      scale: -1,
-                                      child: _ToolbarButton(
-                                        onTap: () => _lowerBounds(),
-                                        icon: Icons.keyboard_tab,
-                                        active: lowerBounds != 0.0,
+                                      _ToolbarButton(
+                                        onTap: () => _speed(0.5),
+                                        icon: Icons.fast_forward,
+                                        active:
+                                            currentDuration! < baseDuration!,
                                       ),
-                                    ),
-                                    _ToolbarButton(
-                                      onTap: () => _upperBounds(),
-                                      icon: Icons.keyboard_tab,
-                                      active: upperBounds != 1.0,
-                                    ),
-                                    Container(width: 16),
-                                  ],
+                                      Container(width: 32),
+                                      Transform.scale(
+                                        scale: -1,
+                                        child: _ToolbarButton(
+                                          onTap: () => _lowerBounds(),
+                                          icon: Icons.keyboard_tab,
+                                          active: lowerBounds != 0.0,
+                                        ),
+                                      ),
+                                      _ToolbarButton(
+                                        onTap: () => _upperBounds(),
+                                        icon: Icons.keyboard_tab,
+                                        active: upperBounds != 1.0,
+                                      ),
+                                      Container(width: 16),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],
@@ -209,8 +215,25 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
     controller!.addListener(() => setState(() {}));
     baseDuration = controller!.duration ?? const Duration(seconds: 1);
     currentDuration = baseDuration;
-    Future<void>.delayed(const Duration(milliseconds: 100))
-        .then((_) => _updateController());
+    Future<void>.delayed(const Duration(milliseconds: 100)).then((_) {
+      // The animation might be gone in the meantime.
+      if (mounted && controller == animationController) {
+        _updateController();
+      }
+    });
+  }
+
+  void _releaseController(AnimationController animationController) {
+    if (controller != animationController) {
+      return;
+    }
+    controller = null;
+    // The widget tree is locked while widgets are disposed.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() {});
+      }
+    });
   }
 
   void _play() {
@@ -349,14 +372,20 @@ class _GestureDetectorWithClickHover extends StatelessWidget {
 class AnimationControllerTransfer extends InheritedWidget {
   final void Function(AnimationController) controllerProvider;
 
+  /// Called when a controller, that was passed to [controllerProvider], gets
+  /// disposed.
+  final void Function(AnimationController)? onControllerDisposed;
+
   const AnimationControllerTransfer({
     super.key,
     required this.controllerProvider,
+    this.onControllerDisposed,
     required super.child,
   });
 
   @override
   bool updateShouldNotify(covariant AnimationControllerTransfer oldWidget) {
-    return oldWidget.controllerProvider != controllerProvider;
+    return oldWidget.controllerProvider != controllerProvider ||
+        oldWidget.onControllerDisposed != onControllerDisposed;
   }
 }

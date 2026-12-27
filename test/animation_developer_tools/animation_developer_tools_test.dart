@@ -164,6 +164,89 @@ void main() {
     expect(find.text('0'), findsOneWidget);
   });
 
+  testWidgets('AnimationDeveloperTools can be removed right after creation', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: AnimationDeveloperTools(child: TestAnimation())),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('AnimationDeveloperTools releases a removed animation', (
+    WidgetTester tester,
+  ) async {
+    Widget app(Widget child) =>
+        MaterialApp(home: AnimationDeveloperTools(child: child));
+    final waiting = find.text('Waiting for widget to enable Developer Mode...');
+
+    await tester.pumpWidget(app(const TestAnimation()));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(Slider), findsOneWidget);
+
+    await tester.pumpWidget(app(const SizedBox()));
+    await tester.pump();
+    expect(waiting, findsOneWidget);
+    expect(find.byType(Slider), findsNothing);
+
+    await tester.pumpWidget(app(const TestAnimation()));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(Slider), findsOneWidget);
+
+    // Replacing the animation connects the new one.
+    await tester.pumpWidget(app(const TestAnimation(key: ValueKey('new'))));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(waiting, findsNothing);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(sliderValue(tester), closeTo(0.5, 0.001));
+    await tester.tap(find.byIcon(Icons.play_arrow));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('AnimationDeveloperTools releases AnimationMixin controllers', (
+    WidgetTester tester,
+  ) async {
+    Widget app(Widget child) =>
+        MaterialApp(home: AnimationDeveloperTools(child: child));
+
+    await tester.pumpWidget(app(const TestMixinAnimation()));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(Slider), findsOneWidget);
+
+    await tester.pumpWidget(app(const SizedBox()));
+    await tester.pump();
+    expect(find.byType(Slider), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('AnimationDeveloperTools toolbar fits into narrow spaces', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 250,
+            child: AnimationDeveloperTools(child: TestAnimation()),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byIcon(Icons.fast_rewind));
+    await tester.pump();
+    expect(find.text('1/2x'), findsOneWidget);
+  });
+
   test('AnimationControllerTransfer only notifies for changed providers', () {
     void provider(AnimationController controller) {}
     void otherProvider(AnimationController controller) {}
@@ -204,4 +287,37 @@ void setSliderValue(WidgetTester tester, double value) {
 
 Icon toolbarBoundIcon(WidgetTester tester, int index) {
   return tester.widget<Icon>(find.byIcon(Icons.keyboard_tab).at(index));
+}
+
+class TestAnimation extends StatelessWidget {
+  const TestAnimation({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return PlayAnimationBuilder<double>(
+      developerMode: true,
+      duration: const Duration(seconds: 1),
+      tween: Tween(begin: 0, end: 1),
+      builder: (context, value, child) => const SizedBox(),
+    );
+  }
+}
+
+class TestMixinAnimation extends StatefulWidget {
+  const TestMixinAnimation({super.key});
+
+  @override
+  State<TestMixinAnimation> createState() => _TestMixinAnimationState();
+}
+
+class _TestMixinAnimationState extends State<TestMixinAnimation>
+    with AnimationMixin {
+  @override
+  void initState() {
+    super.initState();
+    enableDeveloperMode(controller);
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox();
 }

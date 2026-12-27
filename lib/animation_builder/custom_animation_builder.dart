@@ -166,13 +166,7 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
     /// If the developer mode is enabled, connect the [AnimationController]
     /// to the [AnimationDeveloperTools].
     if (widget.developerMode) {
-      var transfer = context
-          .findAncestorWidgetOfExactType<AnimationControllerTransfer>();
-      assert(
-        transfer != null,
-        'Please place an AnimationDeveloperTools widget inside the widget tree',
-      );
-      transfer?.controllerProvider(_controller);
+      enableDeveloperMode(_controller);
     }
   }
 

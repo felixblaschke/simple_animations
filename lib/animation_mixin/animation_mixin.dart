@@ -20,6 +20,10 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
 
   final _controllerInstances = <AnimationController>[];
 
+  /// Connections to the [AnimationDeveloperTools] by controller.
+  final _developerModeTransfers =
+      <AnimationController, AnimationControllerTransfer>{};
+
   /// Returns the main [AnimationController] instance for this state class.
   AnimationController get controller {
     _mainControllerInstance ??= _newAnimationController();
@@ -35,7 +39,10 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
       transfer != null,
       'Please place an AnimationDeveloperTools widget inside the widget tree',
     );
-    transfer?.controllerProvider(controller);
+    if (transfer != null) {
+      _developerModeTransfers[controller] = transfer;
+      transfer.controllerProvider(controller);
+    }
   }
 
   /// Creates an additional [AnimationController] instance that gets initialized
@@ -163,6 +170,10 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
 
   @override
   void dispose() {
+    // Disconnect from the developer tools
+    _developerModeTransfers.forEach((controller, transfer) {
+      transfer.onControllerDisposed?.call(controller);
+    });
     // Added disposing for created entities
     _mainControllerInstance?.dispose();
     for (var instance in _controllerInstances) {
