@@ -70,8 +70,10 @@ flutter:
     - lib/stories/movie_tween/rocket_demo.dart
     - lib/stories/animation_mixin/creature_demo.dart
     - lib/stories/developer_tools/developer_tools_demo.dart
+    # Has to be delivered together with the fonts
+    - fonts/LICENSE.txt
 
-  # Used by the web version, which only loads the regular Roboto otherwise.
+  # Part of the app, so that the web version does not need any other server.
   fonts:
     - family: Roboto
       fonts:
@@ -80,6 +82,9 @@ flutter:
           weight: 700
         - asset: fonts/Roboto-Black.ttf
           weight: 900
+    - family: Roboto Mono
+      fonts:
+        - asset: fonts/RobotoMono-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

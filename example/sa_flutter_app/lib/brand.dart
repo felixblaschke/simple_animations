@@ -17,3 +17,7 @@ const brandColors = [
   brandBlue,
   brandPurple,
 ];
+
+/// The color for text and icons on top of the [background].
+Color foregroundOn(Color background) =>
+    background.computeLuminance() < 0.1 ? Colors.white : brandDark;

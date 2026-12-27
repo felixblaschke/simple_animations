@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:simple_animations/simple_animations.dart';
 
 import '../brand.dart';
 import '../stories/stories.dart';
@@ -36,7 +35,7 @@ class const Cover({required final VoidCallback onReplayIntro, super.key})
                 ),
                 const FittedBox(
                   child: Text(
-                    'simple animations',
+                    'Simple Animations',
                     style: TextStyle(
                       fontSize: 100,
                       height: 1.1,
@@ -49,8 +48,6 @@ class const Cover({required final VoidCallback onReplayIntro, super.key})
                 const Expanded(child: CoverArt()),
                 const SizedBox(height: 16),
                 const _Contents(),
-                const SizedBox(height: 8),
-                const _FlipHint(),
               ],
             ),
           ),
@@ -127,26 +124,6 @@ class const _Teaser({
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Nudges the reader to flip the page.
-class const _FlipHint() extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return MirrorAnimationBuilder<double>(
-      tween: Tween(begin: 4.0, end: -4.0),
-      duration: const Duration(milliseconds: 600),
-      curve: Curves.easeInOut,
-      builder: (context, value, child) =>
-          Transform.translate(offset: Offset(0, value), child: child),
-      child: const Icon(
-        Icons.keyboard_arrow_up,
-        size: 32,
-        color: Colors.white,
-        semanticLabel: 'Swipe up to flip the page',
       ),
     );
   }

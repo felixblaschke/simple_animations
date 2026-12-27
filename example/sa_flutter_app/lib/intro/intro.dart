@@ -33,7 +33,7 @@ class _IntroState extends State<Intro> {
       behavior: .opaque,
       onTap: _leave,
       child: Semantics(
-        label: 'simple animations Example App',
+        label: 'Simple Animations Example App',
         excludeSemantics: true,
         // Fly through the title when leaving
         child: CustomAnimationBuilder<double>(

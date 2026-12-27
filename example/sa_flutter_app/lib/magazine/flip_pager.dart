@@ -7,11 +7,21 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
+import 'page_bar.dart';
+
+/// A page of the [FlipPager].
+class const FlipPage({
+  required final String title,
+  required final Color color,
+  required final Widget child,
+});
+
 /// Shows one page at a time and flips between them like a paper magazine.
 ///
-/// Flip by dragging, with the mouse wheel, the arrow keys or
+/// Flip with the bar below the pages, by dragging, with the mouse wheel, the
+/// arrow keys or
 /// `FlipPager.of(context).flipTo(page)`.
-class const FlipPager({required final List<Widget> pages, super.key})
+class const FlipPager({required final List<FlipPage> pages, super.key})
     extends StatefulWidget {
   static FlipPagerState of(BuildContext context) =>
       context.findAncestorStateOfType<FlipPagerState>()!;
@@ -25,6 +35,9 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
   /// at 0.0 and the upper page at 1.0.
   var _lowerPage = 0;
   var _upperPage = 1;
+
+  /// Where the [controller] stops when it is animating.
+  var _target = 0.0;
 
   /// While flipping, the pages are frozen into images that can be folded.
   final _snapshots = SnapshotController();
@@ -46,16 +59,32 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
   }
 
   void flipTo(int page) {
+    // Do not let an impatient reader wait for the current flip
+    if (controller.isAnimating) controller.value = _target;
     if (!_openFold(page)) return;
 
-    controller.animateTo(
+    _animateTo(
       page == _upperPage ? 1 : 0,
       duration: const Duration(milliseconds: 750),
       curve: Curves.easeInOutCubic,
     );
   }
 
-  void _flipBy(int pages) => flipTo(_currentPage + pages);
+  void _animateTo(
+    double target, {
+    required Duration duration,
+    required Curve curve,
+  }) {
+    _target = target;
+    controller.animateTo(target, duration: duration, curve: curve);
+  }
+
+  void _flipBy(int pages) {
+    final page = controller.isAnimating
+        ? (_target == 0 ? _lowerPage : _upperPage)
+        : _currentPage;
+    flipTo(page + pages);
+  }
 
   /// Prepares to flip from the current page to [page].
   bool _openFold(int page) {
@@ -86,7 +115,7 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
       > 300 => 0.0,
       _ => controller.value.roundToDouble(),
     };
-    controller.animateTo(
+    _animateTo(
       target,
       duration: const Duration(milliseconds: 400),
       curve: Curves.easeOutCubic,
@@ -96,10 +125,10 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
   void _onPointerSignal(PointerSignalEvent event) {
     if (event is! PointerScrollEvent || event.scrollDelta.dy == 0) return;
     // The resolver prefers scrollable content inside of the page
-    GestureBinding.instance.pointerSignalResolver.register(
-      event,
-      (_) => _flipBy(event.scrollDelta.dy.sign.toInt()),
-    );
+    GestureBinding.instance.pointerSignalResolver.register(event, (_) {
+      // A single turn of the wheel sends many events
+      if (!_isFlipping) _flipBy(event.scrollDelta.dy.sign.toInt());
+    });
   }
 
   @override
@@ -112,8 +141,18 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
 
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.arrowDown): () => _flipBy(1),
-        const SingleActivator(LogicalKeyboardKey.arrowUp): () => _flipBy(-1),
+        for (final key in [
+          LogicalKeyboardKey.arrowDown,
+          LogicalKeyboardKey.arrowRight,
+          LogicalKeyboardKey.pageDown,
+        ])
+          SingleActivator(key): () => _flipBy(1),
+        for (final key in [
+          LogicalKeyboardKey.arrowUp,
+          LogicalKeyboardKey.arrowLeft,
+          LogicalKeyboardKey.pageUp,
+        ])
+          SingleActivator(key): () => _flipBy(-1),
       },
       child: Focus(
         autofocus: true,
@@ -123,12 +162,35 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
             onVerticalDragStart: (_) => controller.stop(),
             onVerticalDragUpdate: _onDragUpdate,
             onVerticalDragEnd: _onDragEnd,
-            child: ClipRect(
-              child: Stack(
-                fit: .expand,
-                // The sheet with the moving half has to be on top
-                children: progress < 0.5 ? sheets.reversed.toList() : sheets,
-              ),
+            child: Column(
+              children: [
+                Expanded(
+                  // The bar already keeps the distance to the bottom
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeBottom: true,
+                    child: ClipRect(
+                      child: Stack(
+                        fit: .expand,
+                        // The sheet with the moving half has to be on top
+                        children: progress < 0.5
+                            ? sheets.reversed.toList()
+                            : sheets,
+                      ),
+                    ),
+                  ),
+                ),
+                PageBar(
+                  titles: [for (final page in widget.pages) page.title],
+                  currentPage: _currentPage,
+                  color: Color.lerp(
+                    widget.pages[_lowerPage].color,
+                    widget.pages[_upperPage].color,
+                    progress,
+                  )!,
+                  onOpenPage: flipTo,
+                ),
+              ],
             ),
           ),
         ),
@@ -145,7 +207,7 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
         controller: _snapshots,
         mode: .permissive,
         painter: _FlipPainter(progress: controller.value, isNext: isNext),
-        child: widget.pages[index],
+        child: widget.pages[index].child,
       ),
     );
   }

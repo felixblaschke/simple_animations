@@ -10,7 +10,7 @@ class const MyApp({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'simple animations',
+      title: 'Simple Animations',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: brandBlue),
       home: const HomePage(),

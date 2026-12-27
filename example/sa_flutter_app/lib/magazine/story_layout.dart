@@ -33,9 +33,7 @@ class _StoryLayoutState extends State<StoryLayout> {
 
   @override
   Widget build(BuildContext context) {
-    final foreground = widget.color.computeLuminance() < 0.1
-        ? Colors.white
-        : brandDark;
+    final foreground = foregroundOn(widget.color);
 
     return Theme(
       data: ThemeData(

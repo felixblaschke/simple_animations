@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../brand.dart';
 import '../stories/stories.dart';
 import 'cover.dart';
 import 'flip_pager.dart';
@@ -14,8 +15,13 @@ class const Magazine({required final VoidCallback onReplayIntro, super.key})
 class _MagazineState extends State<Magazine> {
   // Keep the page widgets, so that flipping does not rebuild their animations
   late final _pages = [
-    Cover(onReplayIntro: () => widget.onReplayIntro()),
-    for (final story in stories) story.page,
+    FlipPage(
+      title: 'Cover',
+      color: brandDark,
+      child: Cover(onReplayIntro: () => widget.onReplayIntro()),
+    ),
+    for (final story in stories)
+      FlipPage(title: story.title, color: story.color, child: story.page),
   ];
 
   @override

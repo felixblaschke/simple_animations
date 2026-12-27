@@ -6,7 +6,7 @@ import 'package:simple_animations/simple_animations.dart';
 import '../brand.dart';
 
 /// The words of the title.
-const introWords = ['simple', 'animations'];
+const introWords = ['Simple', 'Animations'];
 
 /// The screenplay of the intro: one [MovieTween] that keeps all effects in sync.
 ///

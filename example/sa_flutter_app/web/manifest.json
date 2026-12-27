@@ -1,6 +1,6 @@
 {
-    "name": "simple animations",
-    "short_name": "simple animations",
+    "name": "Simple Animations",
+    "short_name": "Simple Animations",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B0A1F",

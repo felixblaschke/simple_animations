@@ -25,8 +25,7 @@ class _SourceCodeState extends State<SourceCode> {
           child: SelectableText.rich(
             _highlight(snapshot.data ?? ''),
             style: const TextStyle(
-              fontFamily: 'Menlo',
-              fontFamilyFallback: ['Consolas', 'Roboto Mono', 'monospace'],
+              fontFamily: 'Roboto Mono',
               fontSize: 14,
               height: 1.5,
               color: Colors.white,
