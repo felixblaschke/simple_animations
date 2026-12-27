@@ -1,2 +1,2 @@
-- Warning: `README.md` is written with [`readme_helper`](https://pub.dev/packages/readme_helper). Before editing `README.md`, look up how `readme_helper` works.
-- Run `dart format` after editing Dart files, especially before regenerating README content from Dart examples.
+- The code examples and tables of contents in `README.md` and `example/example.md` are generated. Do not edit them by hand: change the embedded Dart files in `example/` or the headlines, then run `dart run tool/update_readme.dart`. The comment at the top of the script explains the `#code`, `#toc`, `#begin` and `#end` markers.
+- Run `dart format` after editing Dart files, especially before running `tool/update_readme.dart`.
