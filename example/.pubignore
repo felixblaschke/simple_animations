@@ -1,0 +1,4 @@
+# Not needed in the published package: README.md and example.md load the images
+# from GitHub, and example.md contains the code of all examples.
+img/
+sa_flutter_app/
