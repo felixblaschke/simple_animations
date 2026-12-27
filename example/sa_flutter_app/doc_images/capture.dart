@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sa_flutter_app/brand.dart';
 
+import 'cursor.dart';
+
 /// Frames per second of all images. GIFs only support steps of 10 ms, so this
 /// one is exact.
 const framesPerSecond = 25;
@@ -22,7 +24,7 @@ final _outputPath = Platform.environment['DOC_IMAGES_OUTPUT']!;
 /// of the computer and is always the same.
 ///
 /// Omit the [length] for a scene that does not move. Use [skip] to leave out the
-/// beginning of a scene.
+/// beginning of a scene. The [script] lets a mouse cursor use the scene.
 void capture(
   String name,
   Widget scene, {
@@ -30,6 +32,7 @@ void capture(
   Color background = brandDark,
   Duration length = Duration.zero,
   Duration skip = Duration.zero,
+  List<CursorStep> script = const [],
 }) {
   testWidgets(name, (tester) async {
     await tester.runAsync(_loadFonts);
@@ -39,6 +42,7 @@ void capture(
     addTearDown(tester.view.reset);
 
     final key = GlobalKey();
+    final cursor = Cursor(tester, script);
     await tester.pumpWidget(
       RepaintBoundary(
         key: key,
@@ -48,6 +52,8 @@ void capture(
             backgroundColor: background,
             body: Center(child: scene),
           ),
+          builder: (context, child) =>
+              script.isEmpty ? child! : CursorLayer(cursor, child: child!),
         ),
       ),
     );
@@ -69,6 +75,7 @@ void capture(
             .writeAsBytesSync(png!.buffer.asUint8List());
         image.dispose();
       });
+      await cursor.moveTo(frame / framesPerSecond);
       await tester.pump(_frame);
     }
 

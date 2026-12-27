@@ -12,7 +12,7 @@ class DebuggedSquare extends StatelessWidget {
       child: Center(
         child: PlayAnimationBuilder<double>(
           developerMode: true, // connects the animation to the toolbar
-          tween: Tween(begin: 40.0, end: 180.0),
+          tween: Tween(begin: 40.0, end: 140.0),
           duration: const Duration(seconds: 2),
           builder: (context, value, child) {
             return Container(
