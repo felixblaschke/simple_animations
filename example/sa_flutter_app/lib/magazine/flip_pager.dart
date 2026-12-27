@@ -11,11 +11,8 @@ import 'package:simple_animations/simple_animations.dart';
 ///
 /// Flip by dragging, with the mouse wheel, the arrow keys or
 /// `FlipPager.of(context).flipTo(page)`.
-class FlipPager extends StatefulWidget {
-  const FlipPager({required this.pages, super.key});
-
-  final List<Widget> pages;
-
+class const FlipPager({required final List<Widget> pages, super.key})
+    extends StatefulWidget {
   static FlipPagerState of(BuildContext context) =>
       context.findAncestorStateOfType<FlipPagerState>()!;
 
@@ -128,7 +125,7 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
             onVerticalDragEnd: _onDragEnd,
             child: ClipRect(
               child: Stack(
-                fit: StackFit.expand,
+                fit: .expand,
                 // The sheet with the moving half has to be on top
                 children: progress < 0.5 ? sheets.reversed.toList() : sheets,
               ),
@@ -146,7 +143,7 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
       enabled: !_isFlipping,
       child: SnapshotWidget(
         controller: _snapshots,
-        mode: SnapshotMode.permissive,
+        mode: .permissive,
         painter: _FlipPainter(progress: controller.value, isNext: isNext),
         child: widget.pages[index],
       ),
@@ -156,14 +153,12 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
 
 /// Paints the page as two halves. One of them lies flat, the other one turns
 /// around the horizontal center line.
-class _FlipPainter extends SnapshotPainter {
-  _FlipPainter({required this.progress, required this.isNext});
-
-  final double progress;
+class _FlipPainter({
+  required final double progress,
 
   /// Whether this is the page that appears or the one that disappears.
-  final bool isNext;
-
+  required final bool isNext,
+}) extends SnapshotPainter {
   @override
   void paintSnapshot(
     PaintingContext context,

@@ -39,7 +39,7 @@ class LoopAnimationBuilder<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomAnimationBuilder<T>(
       builder: builder,
-      control: Control.loop,
+      control: .loop,
       tween: tween,
       duration: duration,
       curve: curve,

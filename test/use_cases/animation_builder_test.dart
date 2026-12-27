@@ -57,7 +57,7 @@ Widget play({
   Curve curve = Curves.linear,
   int? fps,
   Widget? child,
-  Duration delay = Duration.zero,
+  Duration delay = .zero,
   VoidCallback? onStarted,
   VoidCallback? onCompleted,
 }) => PlayAnimationBuilder(

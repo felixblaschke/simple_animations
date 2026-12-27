@@ -10,12 +10,8 @@ Duration ms(int milliseconds) => Duration(milliseconds: milliseconds);
 Matcher isAbout(double value) => closeTo(value, 0.001);
 
 /// Displays an animated value, so that tests can read what a user would see.
-class AnimatedValue extends StatelessWidget {
-  const AnimatedValue(this.value, {super.key, this.child});
-
-  final double value;
-  final Widget? child;
-
+class const AnimatedValue(final double value, {super.key, final Widget? child})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) => child ?? const SizedBox();
 }
@@ -30,12 +26,11 @@ double shownValue(WidgetTester tester) =>
 
 /// Widget using the [AnimationMixin]. Sets itself up with [init] and displays
 /// the result of [value].
-class MixinWidget extends StatefulWidget {
-  const MixinWidget({super.key, required this.init, required this.value});
-
-  final void Function(AnimationMixin<MixinWidget> state) init;
-  final double Function() value;
-
+class const MixinWidget({
+  super.key,
+  required final void Function(AnimationMixin<MixinWidget> state) init,
+  required final double Function() value,
+}) extends StatefulWidget {
   @override
   State<MixinWidget> createState() => _MixinWidgetState();
 }

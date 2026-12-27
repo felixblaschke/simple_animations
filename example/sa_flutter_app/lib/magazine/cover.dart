@@ -7,11 +7,8 @@ import 'cover_art.dart';
 import 'flip_pager.dart';
 
 /// First page of the magazine.
-class Cover extends StatelessWidget {
-  const Cover({required this.onReplayIntro, super.key});
-
-  final VoidCallback onReplayIntro;
-
+class const Cover({required final VoidCallback onReplayIntro, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -20,9 +17,9 @@ class Cover extends StatelessWidget {
         style: const TextStyle(color: Colors.white),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
+            padding: const .fromLTRB(24, 16, 24, 12),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: .stretch,
               children: [
                 Row(
                   children: [
@@ -43,7 +40,7 @@ class Cover extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 100,
                       height: 1.1,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: .w900,
                       letterSpacing: -3,
                     ),
                   ),
@@ -64,9 +61,7 @@ class Cover extends StatelessWidget {
 }
 
 /// Lists all stories in columns.
-class _Contents extends StatelessWidget {
-  const _Contents();
-
+class const _Contents() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isTall = MediaQuery.sizeOf(context).height > 500;
@@ -92,17 +87,11 @@ class _Contents extends StatelessWidget {
   }
 }
 
-class _Teaser extends StatelessWidget {
-  const _Teaser({
-    required this.story,
-    required this.page,
-    required this.showsText,
-  });
-
-  final Story story;
-  final int page;
-  final bool showsText;
-
+class const _Teaser({
+  required final Story story,
+  required final int page,
+  required final bool showsText,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Dark stories would be invisible on the cover
@@ -111,7 +100,7 @@ class _Teaser extends StatelessWidget {
     return InkWell(
       onTap: () => FlipPager.of(context).flipTo(page),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const .symmetric(vertical: 6),
         child: Row(
           spacing: 12,
           children: [
@@ -120,20 +109,17 @@ class _Teaser extends StatelessWidget {
               style: TextStyle(
                 fontSize: 36,
                 height: 1,
-                fontWeight: FontWeight.w900,
+                fontWeight: .w900,
                 color: color,
               ),
             ),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   Text(
                     story.title,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: const TextStyle(fontSize: 16, fontWeight: .w800),
                   ),
                   if (showsText) Text(story.teaser),
                 ],
@@ -147,9 +133,7 @@ class _Teaser extends StatelessWidget {
 }
 
 /// Nudges the reader to flip the page.
-class _FlipHint extends StatelessWidget {
-  const _FlipHint();
-
+class const _FlipHint() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MirrorAnimationBuilder<double>(

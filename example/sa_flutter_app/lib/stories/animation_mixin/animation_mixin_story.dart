@@ -6,9 +6,7 @@ import '../../magazine/story_layout.dart';
 import 'creature_demo.dart';
 
 /// Story about [AnimationMixin] and its many controllers.
-class AnimationMixinStory extends StatefulWidget {
-  const AnimationMixinStory({super.key});
-
+class const AnimationMixinStory({super.key}) extends StatefulWidget {
   static const title = 'It’s alive!';
   static const color = brandPurple;
 

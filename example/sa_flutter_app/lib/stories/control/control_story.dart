@@ -7,9 +7,7 @@ import '../../magazine/story_layout.dart';
 import 'control_demo.dart';
 
 /// Story about [Control]: the reader is the DJ.
-class ControlStory extends StatefulWidget {
-  const ControlStory({super.key});
-
+class const ControlStory({super.key}) extends StatefulWidget {
   static const title = 'Be the DJ';
   static const color = brandYellow;
 
@@ -32,7 +30,7 @@ class _ControlStoryState extends State<ControlStory> {
       stage: ControlDemo(control: _control),
       sourceAsset: 'lib/stories/control/control_demo.dart',
       controls: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         spacing: 12,
         children: [
           Wrap(
@@ -47,10 +45,7 @@ class _ControlStoryState extends State<ControlStory> {
                 ),
             ],
           ),
-          Text(
-            _control.explanation,
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
+          Text(_control.explanation, style: const TextStyle(fontWeight: .w600)),
         ],
       ),
     );
@@ -59,12 +54,12 @@ class _ControlStoryState extends State<ControlStory> {
 
 extension on Control {
   String get explanation => switch (this) {
-    Control.stop => 'Freezes at the current position.',
-    Control.play => 'Plays from the current position to the end.',
-    Control.playReverse => 'Plays from the current position to the start.',
-    Control.playFromStart => 'Jumps to the start and plays to the end.',
-    Control.playReverseFromEnd => 'Jumps to the end and plays to the start.',
-    Control.loop => 'Starts over again and again.',
-    Control.mirror => 'Goes back and forth, forever.',
+    .stop => 'Freezes at the current position.',
+    .play => 'Plays from the current position to the end.',
+    .playReverse => 'Plays from the current position to the start.',
+    .playFromStart => 'Jumps to the start and plays to the end.',
+    .playReverseFromEnd => 'Jumps to the end and plays to the start.',
+    .loop => 'Starts over again and again.',
+    .mirror => 'Goes back and forth, forever.',
   };
 }

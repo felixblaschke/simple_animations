@@ -5,11 +5,8 @@ import '../brand.dart';
 
 /// Shows a Dart file of this app. The file has to be listed as an asset in the
 /// `pubspec.yaml`, so the reader always sees the code that is really running.
-class SourceCode extends StatefulWidget {
-  const SourceCode({required this.asset, super.key});
-
-  final String asset;
-
+class const SourceCode({required final String asset, super.key})
+    extends StatefulWidget {
   @override
   State<SourceCode> createState() => _SourceCodeState();
 }
@@ -22,9 +19,9 @@ class _SourceCodeState extends State<SourceCode> {
     return FutureBuilder(
       future: _code,
       builder: (context, snapshot) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        padding: const .fromLTRB(24, 0, 24, 24),
         child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
+          scrollDirection: .horizontal,
           child: SelectableText.rich(
             _highlight(snapshot.data ?? ''),
             style: const TextStyle(

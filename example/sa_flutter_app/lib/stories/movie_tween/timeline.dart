@@ -4,24 +4,16 @@ import 'package:simple_animations/simple_animations.dart';
 import '../../brand.dart';
 
 /// Shows the [scenes] of a movie and a playhead that can be dragged.
-class Timeline extends StatelessWidget {
-  const Timeline({
-    required this.scenes,
-    required this.duration,
-    required this.position,
-    required this.onSeek,
-    required this.onSeekEnd,
-    super.key,
-  });
-
-  final Map<String, MovieScene> scenes;
-  final Duration duration;
+class const Timeline({
+  required final Map<String, MovieScene> scenes,
+  required final Duration duration,
 
   /// Value between 0.0 and 1.0.
-  final double position;
-  final ValueChanged<double> onSeek;
-  final VoidCallback onSeekEnd;
-
+  required final double position,
+  required final ValueChanged<double> onSeek,
+  required final VoidCallback onSeekEnd,
+  super.key,
+}) extends StatelessWidget {
   static const _rowHeight = 22.0;
 
   @override
@@ -34,7 +26,7 @@ class Timeline extends StatelessWidget {
         void seek(Offset point) => onSeek((point.dx / width).clamp(0.0, 1.0));
 
         return GestureDetector(
-          behavior: HitTestBehavior.opaque,
+          behavior: .opaque,
           onTapDown: (details) => seek(details.localPosition),
           onTapUp: (_) => onSeekEnd(),
           onHorizontalDragUpdate: (details) => seek(details.localPosition),
@@ -42,7 +34,7 @@ class Timeline extends StatelessWidget {
           child: SizedBox(
             height: _rowHeight * scenes.length,
             child: Stack(
-              clipBehavior: Clip.none,
+              clipBehavior: .none,
               children: [
                 for (final (i, MapEntry(key: name, value: scene))
                     in scenes.entries.indexed)
@@ -64,7 +56,7 @@ class Timeline extends StatelessWidget {
                   child: const DecoratedBox(
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(2)),
+                      borderRadius: .all(.circular(2)),
                     ),
                   ),
                 ),
@@ -77,31 +69,24 @@ class Timeline extends StatelessWidget {
   }
 }
 
-class _SceneBar extends StatelessWidget {
-  const _SceneBar({required this.name, required this.color});
-
-  final String name;
-  final Color color;
-
+class const _SceneBar({required final String name, required final Color color})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      alignment: Alignment.centerLeft,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(5),
-      ),
+      padding: const .symmetric(horizontal: 6),
+      alignment: .centerLeft,
+      decoration: BoxDecoration(color: color, borderRadius: .circular(5)),
       child: Text(
         name,
         maxLines: 1,
-        overflow: TextOverflow.clip,
+        overflow: .clip,
         softWrap: false,
         style: const TextStyle(
           color: brandDark,
           fontSize: 12,
           height: 1,
-          fontWeight: FontWeight.w800,
+          fontWeight: .w800,
         ),
       ),
     );

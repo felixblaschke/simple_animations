@@ -13,7 +13,7 @@ class AnimationDeveloperTools extends StatefulWidget {
   const AnimationDeveloperTools({
     super.key,
     required this.child,
-    this.position = AnimationDeveloperToolsPosition.top,
+    this.position = .top,
   });
 
   @override
@@ -59,19 +59,18 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                 child: widget.child,
               ),
             ),
-            if (widget.position != AnimationDeveloperToolsPosition.hidden)
+            if (widget.position != .hidden)
               Positioned.fill(
                 child: Align(
-                  alignment:
-                      widget.position == AnimationDeveloperToolsPosition.top
-                      ? Alignment.topCenter
-                      : Alignment.bottomCenter,
+                  alignment: widget.position == .top
+                      ? .topCenter
+                      : .bottomCenter,
                   child: Material(
                     color: Colors.black.withValues(alpha: 0.8),
                     child: controller == null
                         ? Container(
-                            padding: const EdgeInsets.all(8.0),
-                            alignment: Alignment.center,
+                            padding: const .all(8.0),
+                            alignment: .center,
                             height: 50,
                             child: const Text(
                               'Waiting for widget to enable Developer Mode...',
@@ -79,10 +78,8 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                             ),
                           )
                         : Flex(
-                            direction: smallScreen
-                                ? Axis.vertical
-                                : Axis.horizontal,
-                            mainAxisSize: MainAxisSize.min,
+                            direction: smallScreen ? .vertical : .horizontal,
+                            mainAxisSize: .min,
                             children: [
                               smallScreen
                                   ? _buildSlider()
@@ -90,9 +87,9 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                               SizedBox(
                                 height: 50,
                                 child: FittedBox(
-                                  fit: BoxFit.scaleDown,
+                                  fit: .scaleDown,
                                   child: Row(
-                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisSize: .min,
                                     children: [
                                       _ToolbarButton(
                                         onTap: _play,
@@ -106,7 +103,7 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                                             currentDuration! > baseDuration!,
                                       ),
                                       Container(
-                                        alignment: Alignment.center,
+                                        alignment: .center,
                                         width: 50,
                                         child: Text(
                                           '${_currentSpeedFactor()}x',
@@ -163,9 +160,9 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
               if (lowerBounds > 0 || upperBounds < 1)
                 Positioned.fill(
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: .centerLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(
+                      padding: .only(
                         left: 24 + lowerBounds * (constraints.maxWidth - 48),
                       ),
                       child: Container(
@@ -174,10 +171,8 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                             (upperBounds - lowerBounds),
                         height: 30,
                         decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(4),
-                          ),
-                          border: Border.all(color: Colors.white, width: 2),
+                          borderRadius: const .all(.circular(4)),
+                          border: .all(color: Colors.white, width: 2),
                         ),
                       ),
                     ),
@@ -334,28 +329,22 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
   }
 }
 
-class _ToolbarButton extends StatelessWidget {
-  final GestureTapCallback onTap;
-  final IconData icon;
-  final bool active;
-
-  const _ToolbarButton({
-    required this.onTap,
-    required this.icon,
-    required this.active,
-  });
-
+class const _ToolbarButton({
+  required final GestureTapCallback onTap,
+  required final IconData icon,
+  required final bool active,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _GestureDetectorWithClickHover(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+        padding: const .symmetric(horizontal: 8.0),
         child: Container(
-          padding: const EdgeInsets.all(4),
+          padding: const .all(4),
           decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(4)),
-            border: Border.all(
+            borderRadius: const .all(.circular(4)),
+            border: .all(
               color: active ? Colors.white : Colors.transparent,
               width: 2,
             ),
@@ -368,21 +357,16 @@ class _ToolbarButton extends StatelessWidget {
   }
 }
 
-class _GestureDetectorWithClickHover extends StatelessWidget {
-  final GestureTapCallback onTap;
-  final Widget child;
-
-  const _GestureDetectorWithClickHover({
-    required this.onTap,
-    required this.child,
-  });
-
+class const _GestureDetectorWithClickHover({
+  required final GestureTapCallback onTap,
+  required final Widget child,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
-        behavior: HitTestBehavior.translucent,
+        behavior: .translucent,
         onTap: onTap,
         child: child,
       ),

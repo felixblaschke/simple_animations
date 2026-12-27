@@ -6,32 +6,22 @@ import 'flip_pager.dart';
 import 'source_code.dart';
 
 /// Page layout for a story: a big [stage] next to the text and the [controls].
-class StoryLayout extends StatefulWidget {
-  const StoryLayout({
-    required this.color,
-    required this.topic,
-    required this.title,
-    required this.text,
-    required this.stage,
-    this.controls,
-    required this.sourceAsset,
-    super.key,
-  });
-
-  final Color color;
-  final String topic;
-  final String title;
-  final String text;
+class const StoryLayout({
+  required final Color color,
+  required final String topic,
+  required final String title,
+  required final String text,
 
   /// The animation this story is about.
-  final Widget stage;
+  required final Widget stage,
 
   /// Lets the reader play with the [stage].
-  final Widget? controls;
+  final Widget? controls,
 
   /// Dart file that contains the code of the [stage].
-  final String sourceAsset;
-
+  required final String sourceAsset,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<StoryLayout> createState() => _StoryLayoutState();
 }
@@ -61,11 +51,11 @@ class _StoryLayoutState extends State<StoryLayout> {
           style: TextStyle(color: foreground, fontSize: 16, height: 1.4),
           child: LayoutBuilder(
             builder: (context, constraints) => Stack(
-              fit: StackFit.expand,
+              fit: .expand,
               children: [
                 SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.all(24),
+                    padding: const .all(24),
                     child: constraints.maxWidth > constraints.maxHeight
                         ? _buildWide()
                         : _buildTall(constraints),
@@ -100,7 +90,7 @@ class _StoryLayoutState extends State<StoryLayout> {
   Widget _buildTall(BoxConstraints constraints) {
     return Column(
       spacing: 20,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         Expanded(child: widget.stage),
         ConstrainedBox(
@@ -113,17 +103,17 @@ class _StoryLayoutState extends State<StoryLayout> {
 
   Widget _buildArticle() {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
-        Text(widget.topic, style: const TextStyle(fontWeight: FontWeight.w800)),
+        Text(widget.topic, style: const TextStyle(fontWeight: .w800)),
         FittedBox(
-          fit: BoxFit.scaleDown,
+          fit: .scaleDown,
           child: Text(
             widget.title,
             style: const TextStyle(
               fontSize: 52,
               height: 1.05,
-              fontWeight: FontWeight.w900,
+              fontWeight: .w900,
               letterSpacing: -1.5,
             ),
           ),
@@ -155,23 +145,17 @@ class _StoryLayoutState extends State<StoryLayout> {
   }
 }
 
-class _LinkButton extends StatelessWidget {
-  const _LinkButton({
-    required this.icon,
-    required this.label,
-    required this.onPressed,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onPressed;
-
+class const _LinkButton({
+  required final IconData icon,
+  required final String label,
+  required final VoidCallback onPressed,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton.icon(
       style: TextButton.styleFrom(
         foregroundColor: Theme.of(context).colorScheme.onSurface,
-        padding: EdgeInsets.zero,
+        padding: .zero,
       ),
       icon: Icon(icon),
       label: Text(label),
@@ -181,21 +165,15 @@ class _LinkButton extends StatelessWidget {
 }
 
 /// Slides over the page to show the source code.
-class _CodePanel extends StatelessWidget {
-  const _CodePanel({
-    required this.isOpen,
-    required this.sourceAsset,
-    required this.onClose,
-  });
-
-  final bool isOpen;
-  final String sourceAsset;
-  final VoidCallback onClose;
-
+class const _CodePanel({
+  required final bool isOpen,
+  required final String sourceAsset,
+  required final VoidCallback onClose,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomAnimationBuilder<double>(
-      control: isOpen ? Control.play : Control.playReverse,
+      control: isOpen ? .play : .playReverse,
       tween: Tween(begin: 1.0, end: 0.0),
       duration: const Duration(milliseconds: 450),
       curve: Curves.easeInOutCubic,
@@ -206,12 +184,12 @@ class _CodePanel extends StatelessWidget {
         color: brandDark,
         child: SafeArea(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: .stretch,
             children: [
               Align(
-                alignment: Alignment.centerRight,
+                alignment: .centerRight,
                 child: Padding(
-                  padding: const EdgeInsets.all(12),
+                  padding: const .all(12),
                   child: IconButton(
                     tooltip: 'Close the code',
                     color: Colors.white,

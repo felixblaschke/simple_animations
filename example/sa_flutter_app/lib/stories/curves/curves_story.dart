@@ -6,9 +6,7 @@ import '../../magazine/story_layout.dart';
 import 'curves_demo.dart';
 
 /// Story about curves and delays.
-class CurvesStory extends StatefulWidget {
-  const CurvesStory({super.key});
-
+class const CurvesStory({super.key}) extends StatefulWidget {
   static const title = 'Feel the curve';
   static const color = brandRed;
 
@@ -51,7 +49,7 @@ class _CurvesStoryState extends State<CurvesStory> {
         delay: Duration(milliseconds: _delay),
       ),
       controls: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         spacing: 12,
         children: [
           PadGroup(
@@ -87,12 +85,8 @@ class _CurvesStoryState extends State<CurvesStory> {
 }
 
 /// Draws the graph of a [curve].
-class _CurvePainter extends CustomPainter {
-  _CurvePainter(this.curve, this.color);
-
-  final Curve curve;
-  final Color color;
-
+class _CurvePainter(final Curve curve, final Color color)
+    extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final path = Path()..moveTo(0, size.height);
@@ -102,7 +96,7 @@ class _CurvePainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..style = PaintingStyle.stroke
+        ..style = .stroke
         ..strokeWidth = 2
         ..color = color,
     );

@@ -8,12 +8,11 @@ import 'intro_effects.dart';
 import 'intro_movie.dart';
 
 /// Shows a single moment of the intro.
-class IntroScene extends StatelessWidget {
-  const IntroScene({required this.script, required this.movie, super.key});
-
-  final IntroMovie script;
-  final Movie movie;
-
+class const IntroScene({
+  required final IntroMovie script,
+  required final Movie movie,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final clock = script.clock.from(movie);
@@ -24,7 +23,7 @@ class IntroScene extends StatelessWidget {
     return Material(
       color: brandDark,
       child: Stack(
-        fit: StackFit.expand,
+        fit: .expand,
         children: [
           Transform.translate(
             offset: Offset(
@@ -34,7 +33,7 @@ class IntroScene extends StatelessWidget {
             child: Transform.rotate(
               angle: sin(clock * 57) * amplitude * 0.0015,
               child: Stack(
-                fit: StackFit.expand,
+                fit: .expand,
                 children: [
                   CustomPaint(
                     painter: IntroEffectsPainter(
@@ -65,17 +64,17 @@ class IntroScene extends StatelessWidget {
     final isPortrait = constraints.maxHeight > constraints.maxWidth;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 48),
+      padding: const .symmetric(horizontal: 48),
       child: FittedBox(
-        fit: BoxFit.scaleDown,
+        fit: .scaleDown,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             _Shine(
               progress: script.shine.from(movie),
               child: Flex(
-                direction: isPortrait ? Axis.vertical : Axis.horizontal,
-                mainAxisSize: MainAxisSize.min,
+                direction: isPortrait ? .vertical : .horizontal,
+                mainAxisSize: .min,
                 spacing: isPortrait ? 0 : 28,
                 children: [
                   _buildWord(introWords[0], firstLetter: 0),
@@ -93,7 +92,7 @@ class IntroScene extends StatelessWidget {
 
   Widget _buildWord(String word, {required int firstLetter}) {
     return Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         for (final (i, char) in word.split('').indexed)
           _buildLetter(char, script.letters[firstLetter + i]),
@@ -113,7 +112,7 @@ class IntroScene extends StatelessWidget {
             style: TextStyle(
               fontSize: 104,
               height: 1.1,
-              fontWeight: FontWeight.w900,
+              fontWeight: .w900,
               color: letter.color
                   .from(movie)!
                   .withValues(alpha: letter.opacity.from(movie)),
@@ -134,16 +133,16 @@ class IntroScene extends StatelessWidget {
           child: Transform.scale(
             scale: script.badgeScale.from(movie),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
+              padding: const .symmetric(horizontal: 32, vertical: 10),
               decoration: BoxDecoration(
                 color: brandColors[2],
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: .circular(12),
               ),
               child: const Text(
                 'Example App',
                 style: TextStyle(
                   fontSize: 44,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: .w800,
                   color: brandDark,
                 ),
               ),
@@ -156,19 +155,17 @@ class IntroScene extends StatelessWidget {
 }
 
 /// Moves a colorful band of light over its [child].
-class _Shine extends StatelessWidget {
-  const _Shine({required this.progress, required this.child});
-
-  final double progress;
-  final Widget child;
-
+class const _Shine({
+  required final double progress,
+  required final Widget child,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (progress == 0 || progress == 1) return child;
 
     final center = -2.0 + 4 * progress;
     return ShaderMask(
-      blendMode: BlendMode.srcATop,
+      blendMode: .srcATop,
       shaderCallback: LinearGradient(
         begin: Alignment(center - 0.7, -0.3),
         end: Alignment(center + 0.7, 0.3),

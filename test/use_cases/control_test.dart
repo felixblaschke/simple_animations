@@ -33,14 +33,14 @@ void main() {
 
   group('Control', () {
     testWidgets('stop pauses and play continues from there', (tester) async {
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(ms(300));
 
-      await tester.pumpWidget(animation(Control.stop));
+      await tester.pumpWidget(animation(.stop));
       await tester.pump(oneSecond * 5);
       expect(shownValue(tester), isAbout(0.3));
 
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(ms(400));
       expect(shownValue(tester), isAbout(0.7));
     });
@@ -48,10 +48,10 @@ void main() {
     testWidgets('playReverse turns around at the current position', (
       tester,
     ) async {
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(ms(600));
 
-      await tester.pumpWidget(animation(Control.playReverse));
+      await tester.pumpWidget(animation(.playReverse));
       await tester.pump(ms(200));
       expect(shownValue(tester), isAbout(0.4));
 
@@ -61,9 +61,9 @@ void main() {
     });
 
     testWidgets('playFromStart rewinds and plays to the end', (tester) async {
-      await tester.pumpWidget(animation(Control.stop, startPosition: 0.8));
+      await tester.pumpWidget(animation(.stop, startPosition: 0.8));
 
-      await tester.pumpWidget(animation(Control.playFromStart));
+      await tester.pumpWidget(animation(.playFromStart));
       await tester.pump(ms(100));
       expect(shownValue(tester), isAbout(0.1));
 
@@ -75,9 +75,9 @@ void main() {
     testWidgets('playReverseFromEnd jumps to the end and plays back', (
       tester,
     ) async {
-      await tester.pumpWidget(animation(Control.stop, startPosition: 0.2));
+      await tester.pumpWidget(animation(.stop, startPosition: 0.2));
 
-      await tester.pumpWidget(animation(Control.playReverseFromEnd));
+      await tester.pumpWidget(animation(.playReverseFromEnd));
       await tester.pump(ms(100));
       expect(shownValue(tester), isAbout(0.9));
 
@@ -89,9 +89,9 @@ void main() {
     testWidgets('loop continues endlessly from the current position', (
       tester,
     ) async {
-      await tester.pumpWidget(animation(Control.stop, startPosition: 0.5));
+      await tester.pumpWidget(animation(.stop, startPosition: 0.5));
 
-      await tester.pumpWidget(animation(Control.loop));
+      await tester.pumpWidget(animation(.loop));
       await tester.pump(ms(200));
       expect(shownValue(tester), isAbout(0.7));
 
@@ -105,14 +105,12 @@ void main() {
     testWidgets('mirror keeps its direction when the duration changes', (
       tester,
     ) async {
-      await tester.pumpWidget(animation(Control.mirror));
+      await tester.pumpWidget(animation(.mirror));
       await tester.pump(ms(1400));
       expect(shownValue(tester), isAbout(0.6));
 
       // It is on the way back and continues to do so, but slower.
-      await tester.pumpWidget(
-        animation(Control.mirror, duration: oneSecond * 10),
-      );
+      await tester.pumpWidget(animation(.mirror, duration: oneSecond * 10));
       await tester.pump(oneSecond);
       expect(shownValue(tester), isAbout(0.5));
 
@@ -136,14 +134,14 @@ void main() {
     });
 
     testWidgets('mirror can be paused and resumed', (tester) async {
-      await tester.pumpWidget(animation(Control.mirror));
+      await tester.pumpWidget(animation(.mirror));
       await tester.pump(ms(300));
 
-      await tester.pumpWidget(animation(Control.stop));
+      await tester.pumpWidget(animation(.stop));
       await tester.pump(oneSecond);
       expect(shownValue(tester), isAbout(0.3));
 
-      await tester.pumpWidget(animation(Control.mirror));
+      await tester.pumpWidget(animation(.mirror));
       await tester.pump(ms(600));
       expect(shownValue(tester), isAbout(0.9));
 
@@ -162,7 +160,7 @@ void main() {
     );
 
     testWidgets('applies to the initial control', (tester) async {
-      await tester.pumpWidget(delayed(Control.playReverseFromEnd));
+      await tester.pumpWidget(delayed(.playReverseFromEnd));
       await tester.pump(ms(900));
       expect(shownValue(tester), 0.0);
 
@@ -172,10 +170,10 @@ void main() {
     });
 
     testWidgets('is skipped when the control changes', (tester) async {
-      await tester.pumpWidget(delayed(Control.stop));
+      await tester.pumpWidget(delayed(.stop));
       await tester.pump(ms(500));
 
-      await tester.pumpWidget(delayed(Control.playFromStart));
+      await tester.pumpWidget(delayed(.playFromStart));
       await tester.pump(ms(400));
       expect(shownValue(tester), isAbout(0.4));
 
@@ -188,7 +186,7 @@ void main() {
 
   group('Start position', () {
     testWidgets('defines where the animation begins', (tester) async {
-      await tester.pumpWidget(animation(Control.play, startPosition: 0.5));
+      await tester.pumpWidget(animation(.play, startPosition: 0.5));
       expect(shownValue(tester), 0.5);
 
       await tester.pump(ms(200));
@@ -196,24 +194,18 @@ void main() {
     });
 
     test('must be between 0.0 and 1.0', () {
-      expect(
-        () => animation(Control.play, startPosition: -0.1),
-        throwsAssertionError,
-      );
-      expect(
-        () => animation(Control.play, startPosition: 1.1),
-        throwsAssertionError,
-      );
+      expect(() => animation(.play, startPosition: -0.1), throwsAssertionError);
+      expect(() => animation(.play, startPosition: 1.1), throwsAssertionError);
     });
   });
 
   group('Lifecycle', () {
     testWidgets('is reported for each run', (tester) async {
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(ms(1001));
       expect(events, ['started', 'completed']);
 
-      await tester.pumpWidget(animation(Control.playReverse));
+      await tester.pumpWidget(animation(.playReverse));
       await tester.pump(ms(1001));
       expect(events, ['started', 'completed', 'started', 'completed']);
       expect(statuses, [
@@ -238,7 +230,7 @@ void main() {
     });
 
     testWidgets('does not start for a stopped animation', (tester) async {
-      await tester.pumpWidget(animation(Control.stop));
+      await tester.pumpWidget(animation(.stop));
       await tester.pump(oneSecond);
       expect(events, isEmpty);
     });
@@ -252,7 +244,7 @@ void main() {
         await tester.pump(ms(500));
         expect(events, ['started']);
 
-        await tester.pumpWidget(animation(Control.stop));
+        await tester.pumpWidget(animation(.stop));
         await tester.pump(oneSecond);
         expect(events, ['started', 'completed']);
       }
@@ -261,12 +253,12 @@ void main() {
     testWidgets('is reported again when a stopped animation continues', (
       tester,
     ) async {
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(ms(500));
-      await tester.pumpWidget(animation(Control.stop));
+      await tester.pumpWidget(animation(.stop));
       events.clear();
 
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(ms(100));
       expect(events, ['started']);
 
@@ -279,13 +271,13 @@ void main() {
     ) async {
       for (final control in [Control.loop, Control.mirror]) {
         await tester.pumpWidget(const SizedBox());
-        await tester.pumpWidget(animation(Control.stop));
+        await tester.pumpWidget(animation(.stop));
         events.clear();
 
         for (var run = 0; run < 3; run++) {
           await tester.pumpWidget(animation(control));
           await tester.pump(ms(300));
-          await tester.pumpWidget(animation(Control.stop));
+          await tester.pumpWidget(animation(.stop));
         }
         expect(events, [
           for (var run = 0; run < 3; run++) ...['started', 'completed'],
@@ -296,9 +288,9 @@ void main() {
     testWidgets('is one run if the direction changes while playing', (
       tester,
     ) async {
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(ms(500));
-      await tester.pumpWidget(animation(Control.playReverse));
+      await tester.pumpWidget(animation(.playReverse));
       await tester.pump(ms(501));
       expect(events, ['started', 'completed']);
     });
@@ -306,9 +298,9 @@ void main() {
     testWidgets('is not reported again when a finished animation rebuilds', (
       tester,
     ) async {
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(ms(1001));
-      await tester.pumpWidget(animation(Control.play));
+      await tester.pumpWidget(animation(.play));
       await tester.pump(oneSecond);
       expect(events, ['started', 'completed']);
     });

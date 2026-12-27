@@ -5,37 +5,26 @@ import 'package:material_ui/material_ui.dart';
 import '../../brand.dart';
 
 /// Draws a cute square creature.
-class Creature extends StatelessWidget {
-  const Creature({
-    required this.size,
-    required this.eyes,
-    required this.tilt,
-    required this.height,
-    super.key,
-  });
-
+class const Creature({
   /// 1.0 is the normal size.
-  final double size;
+  required final double size,
 
   /// How far the eyes are open, between 0.0 and 1.0.
-  final double eyes;
+  required final double eyes,
 
   /// How far it leans to the side, between 0.0 and 1.0.
-  final double tilt;
+  required final double tilt,
 
   /// How high it is in the air, between 0.0 and 1.0.
-  final double height;
-
+  required final double height,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
-      CustomPaint(size: Size.infinite, painter: _CreaturePainter(this));
+      CustomPaint(size: .infinite, painter: _CreaturePainter(this));
 }
 
-class _CreaturePainter extends CustomPainter {
-  _CreaturePainter(this.creature);
-
-  final Creature creature;
-
+class _CreaturePainter(final Creature creature) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final unit = min(size.width * 0.6, size.height * 0.5);
@@ -68,7 +57,7 @@ class _CreaturePainter extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         const Rect.fromLTRB(-0.5, -1, 0.5, 0),
-        const Radius.circular(0.22),
+        const .circular(0.22),
       ),
       Paint()..color = brandYellow,
     );

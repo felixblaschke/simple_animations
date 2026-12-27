@@ -61,7 +61,7 @@ class MovieTween extends Animatable<Movie> {
     /// Only duration is specified.
     if (duration != null && begin == null && end == null) {
       /// Assume begin is [Duration.zero].
-      begin = Duration.zero;
+      begin = .zero;
     }
 
     /// Start and end is specified.
@@ -77,11 +77,11 @@ class MovieTween extends Animatable<Movie> {
     }
 
     assert(
-      duration! >= Duration.zero,
+      duration! >= .zero,
       'Scene duration must be or result in a positive value',
     );
     assert(
-      begin! >= Duration.zero,
+      begin! >= .zero,
       'Scene begin must be or result in a positive value',
     );
 
@@ -146,7 +146,7 @@ class MovieTween extends Animatable<Movie> {
       _transformProperty(propertyItems[property]!, property, now, valueMap);
     }
 
-    return Movie._(valueMap);
+    return Movie(map: valueMap);
   }
 
   /// Computes the animated value for the given property and time [t].
@@ -293,12 +293,12 @@ class MovieScene {
     Curve? curve,
 
     /// Shift the begin time by this amount.
-    Duration shiftBegin = Duration.zero,
+    Duration shiftBegin = .zero,
 
     /// Shift the end time by this amount.
-    Duration shiftEnd = Duration.zero,
+    Duration shiftEnd = .zero,
   }) {
-    assert(begin + shiftBegin >= Duration.zero, 'Effective begin must be > 0');
+    assert(begin + shiftBegin >= .zero, 'Effective begin must be > 0');
 
     items.add(
       _SceneItem(
@@ -327,7 +327,7 @@ class MovieScene {
 
     /// Fine-tune the begin time of the next scene by adding a delay.
     /// The value can also be negative.
-    Duration delay = Duration.zero,
+    Duration delay = .zero,
 
     /// Custom curve for this property.
     Curve? curve,
@@ -347,7 +347,7 @@ class MovieScene {
 
     /// Fine-tune the begin time of the next scene by adding a delay.
     /// The value can also be negative.
-    Duration delay = Duration.zero,
+    Duration delay = .zero,
 
     /// Custom curve for this scene.
     Curve? curve,
@@ -360,30 +360,20 @@ class MovieScene {
   }
 }
 
-class _SceneItem {
-  final MovieTweenPropertyType property;
-  final Animatable tween;
-  final Curve? curve;
-  final Duration shiftBegin;
-  final Duration shiftEnd;
-
-  _SceneItem({
-    required this.property,
-    required this.tween,
-    required this.shiftBegin,
-    required this.shiftEnd,
-    this.curve,
-  });
-}
+class _SceneItem({
+  required final MovieTweenPropertyType property,
+  required final Animatable tween,
+  required final Duration shiftBegin,
+  required final Duration shiftEnd,
+  final Curve? curve,
+});
 
 /// A snapshot of properties that are animated by a [MovieTween].
 /// This class can obtained by using [MovieTween.transform].
 class Movie {
   final Map<MovieTweenPropertyType, dynamic> _map;
 
-  Movie({required Map<MovieTweenPropertyType, dynamic> map}) : this._(map);
-
-  Movie._(this._map);
+  Movie({required this._map});
 
   /// Returns the value for a given [property].
   V get<V>(MovieTweenPropertyType property) {
@@ -392,21 +382,13 @@ class Movie {
   }
 }
 
-class _AbsoluteSceneItem {
-  final MovieTweenPropertyType property;
-  final Animatable<dynamic> tween;
-  final Curve curve;
-  final int begin;
-  final int end;
-
-  _AbsoluteSceneItem({
-    required this.property,
-    required this.tween,
-    required this.curve,
-    required this.begin,
-    required this.end,
-  });
-}
+class _AbsoluteSceneItem({
+  required final MovieTweenPropertyType property,
+  required final Animatable<dynamic> tween,
+  required final Curve curve,
+  required final int begin,
+  required final int end,
+});
 
 /// Any [Object] can act as a tween property.
 typedef MovieTweenPropertyType = Object;

@@ -231,11 +231,11 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
 // class name leaks into stack traces and error messages and that name would be
 // confusing. Instead we use the less precise but more anodyne "_WidgetTicker",
 // which attracts less attention.
-class _WidgetTicker extends Ticker {
-  _WidgetTicker(super.onTick, this._creator, {super.debugLabel});
-
-  final AnimationMixin _creator;
-
+class _WidgetTicker(
+  super.onTick,
+  final AnimationMixin _creator, {
+  super.debugLabel,
+}) extends Ticker {
   @override
   void dispose() {
     _creator._removeTicker(this);

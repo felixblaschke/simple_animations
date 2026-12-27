@@ -40,7 +40,7 @@ class MirrorAnimationBuilder<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomAnimationBuilder<T>(
       builder: builder,
-      control: Control.mirror,
+      control: .mirror,
       tween: tween,
       duration: duration,
       curve: curve,

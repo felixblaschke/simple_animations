@@ -6,9 +6,7 @@ import '../../magazine/story_layout.dart';
 import 'builders_demo.dart';
 
 /// Story about the widgets that play an animation out of the box.
-class BuildersStory extends StatefulWidget {
-  const BuildersStory({super.key});
-
+class const BuildersStory({super.key}) extends StatefulWidget {
   static const title = 'Ready to roll';
   static const color = brandGreen;
 
@@ -45,7 +43,7 @@ class _BuildersStoryState extends State<BuildersStory> {
         fps: _isStopMotion ? 8 : null,
       ),
       controls: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         spacing: 12,
         children: [
           PadGroup(

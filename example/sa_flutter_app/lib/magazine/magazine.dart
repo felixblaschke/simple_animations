@@ -5,11 +5,8 @@ import 'cover.dart';
 import 'flip_pager.dart';
 
 /// A magazine about Simple Animations: a cover, followed by one page per story.
-class Magazine extends StatefulWidget {
-  const Magazine({required this.onReplayIntro, super.key});
-
-  final VoidCallback onReplayIntro;
-
+class const Magazine({required final VoidCallback onReplayIntro, super.key})
+    extends StatefulWidget {
   @override
   State<Magazine> createState() => _MagazineState();
 }

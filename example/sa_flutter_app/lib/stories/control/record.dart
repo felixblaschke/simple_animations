@@ -5,27 +5,23 @@ import 'package:material_ui/material_ui.dart';
 import '../../brand.dart';
 
 /// A vinyl record.
-class Record extends StatelessWidget {
-  const Record({super.key});
-
+class const Record({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
-      const CustomPaint(painter: _RecordPainter(), size: Size.infinite);
+      const CustomPaint(painter: _RecordPainter(), size: .infinite);
 }
 
-class _RecordPainter extends CustomPainter {
-  const _RecordPainter();
-
+class const _RecordPainter() extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
+    final center = size.center(.zero);
     final radius = size.shortestSide / 2;
 
     canvas.drawCircle(center, radius, Paint()..color = brandDark);
 
     // grooves
     final groove = Paint()
-      ..style = PaintingStyle.stroke
+      ..style = .stroke
       ..color = Colors.white.withValues(alpha: 0.12);
     for (var r = 0.46; r < 0.96; r += 0.05) {
       canvas.drawCircle(center, radius * r, groove);
@@ -52,17 +48,12 @@ class _RecordPainter extends CustomPainter {
 }
 
 /// Draws a ring around the [child] that shows the [progress].
-class RecordProgress extends StatelessWidget {
-  const RecordProgress({
-    required this.progress,
-    required this.child,
-    super.key,
-  });
-
+class const RecordProgress({
   /// Value between 0.0 and 1.0.
-  final double progress;
-  final Widget child;
-
+  required final double progress,
+  required final Widget child,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -70,28 +61,24 @@ class RecordProgress extends StatelessWidget {
         aspectRatio: 1,
         child: CustomPaint(
           painter: _ProgressPainter(progress),
-          child: Padding(padding: const EdgeInsets.all(28), child: child),
+          child: Padding(padding: const .all(28), child: child),
         ),
       ),
     );
   }
 }
 
-class _ProgressPainter extends CustomPainter {
-  _ProgressPainter(this.progress);
-
-  final double progress;
-
+class _ProgressPainter(final double progress) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
+    final center = size.center(.zero);
     final radius = size.shortestSide / 2 - 12;
     final angle = progress * 2 * pi - pi / 2;
 
     final line = Paint()
-      ..style = PaintingStyle.stroke
+      ..style = .stroke
       ..strokeWidth = 8
-      ..strokeCap = StrokeCap.round;
+      ..strokeCap = .round;
 
     canvas
       ..drawCircle(
@@ -107,7 +94,7 @@ class _ProgressPainter extends CustomPainter {
         line..color = brandRed,
       )
       ..drawCircle(
-        center + Offset.fromDirection(angle, radius),
+        center + .fromDirection(angle, radius),
         12,
         Paint()..color = brandRed,
       );

@@ -8,44 +8,29 @@ const daySky = brandBlue;
 const nightSky = Color(0xFF17123F);
 
 /// Draws a rocket and the world around it.
-class RocketScene extends StatelessWidget {
-  const RocketScene({
-    required this.time,
-    required this.flame,
-    required this.shake,
-    required this.smoke,
-    required this.altitude,
-    required this.rotation,
-    required this.sky,
-    super.key,
-  });
-
+class const RocketScene({
   /// Lets the flame flicker.
-  final double time;
+  required final double time,
 
   /// Values between 0.0 and 1.0.
-  final double flame;
-  final double shake;
-  final double smoke;
-  final double altitude;
-
-  final double rotation;
-  final Color sky;
-
+  required final double flame,
+  required final double shake,
+  required final double smoke,
+  required final double altitude,
+  required final double rotation,
+  required final Color sky,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: CustomPaint(size: Size.infinite, painter: _RocketPainter(this)),
+      borderRadius: .circular(20),
+      child: CustomPaint(size: .infinite, painter: _RocketPainter(this)),
     );
   }
 }
 
-class _RocketPainter extends CustomPainter {
-  _RocketPainter(this.scene);
-
-  final RocketScene scene;
-
+class _RocketPainter(final RocketScene scene) extends CustomPainter {
   static final _stars = _randomPoints(count: 70, seed: 4);
   static final _clouds = _randomPoints(count: 7, seed: 12);
   static final _puffs = _randomPoints(count: 26, seed: 6);

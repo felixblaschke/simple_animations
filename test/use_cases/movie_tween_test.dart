@@ -187,7 +187,7 @@ void main() {
 
     test('without a duration to change a value instantly', () {
       final movie = MovieTween()
-        ..tween('x', toHundred, begin: oneSecond, duration: Duration.zero)
+        ..tween('x', toHundred, begin: oneSecond, duration: .zero)
         ..scene(duration: oneSecond * 2);
 
       expect(valueAt(movie, 500), isAbout(0));

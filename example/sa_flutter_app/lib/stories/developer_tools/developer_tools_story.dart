@@ -5,9 +5,7 @@ import '../../magazine/story_layout.dart';
 import 'developer_tools_demo.dart';
 
 /// Story about the developer tools: the making-of of the intro.
-class DeveloperToolsStory extends StatelessWidget {
-  const DeveloperToolsStory({super.key});
-
+class const DeveloperToolsStory({super.key}) extends StatelessWidget {
   static const title = 'Behind the scenes';
   static const color = brandBlue;
 
@@ -23,7 +21,7 @@ class DeveloperToolsStory extends StatelessWidget {
           'part of it, so you can polish the details.',
       sourceAsset: 'lib/stories/developer_tools/developer_tools_demo.dart',
       stage: ClipRRect(
-        borderRadius: BorderRadius.all(Radius.circular(20)),
+        borderRadius: .all(.circular(20)),
         child: DeveloperToolsDemo(),
       ),
     );

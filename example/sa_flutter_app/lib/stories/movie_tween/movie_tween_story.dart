@@ -5,9 +5,7 @@ import '../../magazine/story_layout.dart';
 import 'rocket_demo.dart';
 
 /// Story about [MovieTween]: a rocket flight in four scenes.
-class MovieTweenStory extends StatelessWidget {
-  const MovieTweenStory({super.key});
-
+class const MovieTweenStory({super.key}) extends StatelessWidget {
   static const title = 'Direct a movie';
   static const color = brandDark;
 

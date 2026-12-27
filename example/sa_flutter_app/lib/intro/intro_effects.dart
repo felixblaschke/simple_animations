@@ -5,24 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import '../brand.dart';
 
 /// Paints everything of the intro that is not text.
-class IntroEffectsPainter extends CustomPainter {
-  IntroEffectsPainter({
-    required this.charge,
-    required this.shockwave,
-    required this.explosion,
-  });
-
+class IntroEffectsPainter({
   /// Progress values between 0.0 and 1.0.
-  final double charge;
-  final double shockwave;
-  final double explosion;
-
+  required final double charge,
+  required final double shockwave,
+  required final double explosion,
+}) extends CustomPainter {
   static final _chargeSquares = _createSquares(count: 90, seed: 1);
   static final _explosionSquares = _createSquares(count: 130, seed: 2);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
+    final center = size.center(.zero);
     final reach = size.longestSide * 0.75;
 
     if (charge < 1) {
@@ -42,7 +36,7 @@ class IntroEffectsPainter extends CustomPainter {
 
       final distance = (1 - Curves.easeInQuad.transform(t)) * reach;
       final angle = square.angle + t * 2.2;
-      final position = center + Offset.fromDirection(angle, distance);
+      final position = center + .fromDirection(angle, distance);
       final streak = Offset.fromDirection(angle, 12 + 110 * t * t);
 
       canvas.drawLine(
@@ -50,7 +44,7 @@ class IntroEffectsPainter extends CustomPainter {
         position + streak,
         Paint()
           ..strokeWidth = square.size * 0.35
-          ..strokeCap = StrokeCap.round
+          ..strokeCap = .round
           ..shader =
               RadialGradient(
                 colors: [square.color, square.color.withValues(alpha: 0)],
@@ -82,7 +76,7 @@ class IntroEffectsPainter extends CustomPainter {
         center,
         Curves.easeOutCubic.transform(t) * reach,
         Paint()
-          ..style = PaintingStyle.stroke
+          ..style = .stroke
           ..strokeWidth = 60 * (1 - t) * (1 - t)
           ..color = brandColors[(i * 2 + 4) % brandColors.length].withValues(
             alpha: 1 - t,
@@ -101,7 +95,7 @@ class IntroEffectsPainter extends CustomPainter {
         square,
         position:
             center +
-            Offset.fromDirection(
+            .fromDirection(
               square.angle,
               travel * reach * (0.15 + square.random),
             ) +
@@ -119,11 +113,7 @@ class IntroEffectsPainter extends CustomPainter {
 }
 
 /// Paints squares that shoot up from the center and fall down again.
-class ConfettiPainter extends CustomPainter {
-  ConfettiPainter({required this.progress});
-
-  final double progress;
-
+class ConfettiPainter({required final double progress}) extends CustomPainter {
   static final _squares = _createSquares(count: 60, seed: 3);
 
   @override
@@ -133,7 +123,7 @@ class ConfettiPainter extends CustomPainter {
     for (final square in _squares) {
       final speed = 160 + 420 * square.random;
       final position =
-          size.center(Offset.zero) +
+          size.center(.zero) +
           Offset(
             cos(square.angle) * speed * Curves.easeOut.transform(progress),
             -sin(square.angle).abs() * speed * progress * 1.6 +
@@ -183,8 +173,8 @@ void _paintSquare(
     ..rotate(square.angle + square.spin * Curves.easeOut.transform(progress))
     ..drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromCircle(center: Offset.zero, radius: square.size / 2),
-        const Radius.circular(3),
+        Rect.fromCircle(center: .zero, radius: square.size / 2),
+        const .circular(3),
       ),
       Paint()..color = square.color.withValues(alpha: fade),
     )

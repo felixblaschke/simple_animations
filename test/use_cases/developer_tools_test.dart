@@ -35,7 +35,7 @@ final animations = <String, Widget Function()>{
       CustomAnimationBuilder(
         tween: tween,
         duration: defaultDuration,
-        control: Control.stop,
+        control: .stop,
         delay: const Duration(seconds: 30),
         developerMode: true,
         builder: showValue,
@@ -53,13 +53,10 @@ final animations = <String, Widget Function()>{
 };
 
 void main() {
-  Widget app(
-    Widget child, {
-    AnimationDeveloperToolsPosition position =
-        AnimationDeveloperToolsPosition.top,
-  }) => MaterialApp(
-    home: AnimationDeveloperTools(position: position, child: child),
-  );
+  Widget app(Widget child, {AnimationDeveloperToolsPosition position = .top}) =>
+      MaterialApp(
+        home: AnimationDeveloperTools(position: position, child: child),
+      );
 
   final waiting = find.text('Waiting for widget to enable Developer Mode...');
 
@@ -344,16 +341,10 @@ void main() {
     final center = tester.getCenter(find.byType(AnimationDeveloperTools)).dy;
     expect(tester.getCenter(find.byType(Slider)).dy, lessThan(center));
 
-    await open(
-      tester,
-      app(playAnimation(), position: AnimationDeveloperToolsPosition.bottom),
-    );
+    await open(tester, app(playAnimation(), position: .bottom));
     expect(tester.getCenter(find.byType(Slider)).dy, greaterThan(center));
 
-    await open(
-      tester,
-      app(playAnimation(), position: AnimationDeveloperToolsPosition.hidden),
-    );
+    await open(tester, app(playAnimation(), position: .hidden));
     expect(find.byType(Slider), findsNothing);
     expect(waiting, findsNothing);
     expect(find.byType(AnimatedValue), findsOneWidget);

@@ -6,9 +6,7 @@ import 'package:simple_animations/simple_animations.dart';
 import '../brand.dart';
 
 /// Endless wave of colorful squares. Tap to send a ripple through it.
-class CoverArt extends StatefulWidget {
-  const CoverArt({super.key});
-
+class const CoverArt({super.key}) extends StatefulWidget {
   @override
   State<CoverArt> createState() => _CoverArtState();
 }
@@ -36,7 +34,7 @@ class _CoverArtState extends State<CoverArt> with AnimationMixin {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+      behavior: .opaque,
       onTapUp: _startRipple,
       child: CustomPaint(
         painter: _SquaresPainter(
@@ -49,17 +47,11 @@ class _CoverArtState extends State<CoverArt> with AnimationMixin {
   }
 }
 
-class _SquaresPainter extends CustomPainter {
-  _SquaresPainter({
-    required this.wave,
-    required this.ripple,
-    required this.rippleCenter,
-  });
-
-  final double wave;
-  final double ripple;
-  final Offset rippleCenter;
-
+class _SquaresPainter({
+  required final double wave,
+  required final double ripple,
+  required final Offset rippleCenter,
+}) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
@@ -86,8 +78,8 @@ class _SquaresPainter extends CustomPainter {
           ..rotate(height * 0.9 + boost * pi / 2)
           ..drawRRect(
             RRect.fromRectAndRadius(
-              Rect.fromCircle(center: Offset.zero, radius: cell / 2 * scale),
-              Radius.circular(cell * 0.12),
+              Rect.fromCircle(center: .zero, radius: cell / 2 * scale),
+              .circular(cell * 0.12),
             ),
             Paint()..color = Color.lerp(color, Colors.white, boost * 0.8)!,
           )

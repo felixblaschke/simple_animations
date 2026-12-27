@@ -37,9 +37,9 @@ class CustomAnimationBuilder<T> extends StatefulWidget {
     required this.builder,
     required this.tween,
     required this.duration,
-    this.control = Control.play,
+    this.control = .play,
     this.curve = Curves.linear,
-    this.delay = Duration.zero,
+    this.delay = .zero,
     this.startPosition = 0.0,
     this.child,
     this.animationStatusListener,
@@ -141,8 +141,7 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
     _controller.addStatusListener(_onAnimationStatus);
 
     /// Apply control instruction (e.g. play, stop, loop, mirror)
-    var hasDelayDefined =
-        widget.delay != Duration.zero && !widget.developerMode;
+    var hasDelayDefined = widget.delay != .zero && !widget.developerMode;
     if (hasDelayDefined) {
       /// If there is a delay defined, wait for the delay to finish and then
       /// apply the control instruction.
@@ -210,7 +209,7 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
 
   /// Continues mirroring from the current position with the current duration.
   void _applyDurationToMirror() {
-    if (_controller.status == AnimationStatus.reverse) {
+    if (_controller.status == .reverse) {
       /// Mirroring always starts forward. To keep the direction, finish the way
       /// back first. [_onAnimationStatus] continues mirroring afterwards.
       _isFinishingMirrorReverse = true;
@@ -226,53 +225,38 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
       return;
     }
 
-    /// Stop
-    if (widget.control == Control.stop) {
-      _trackPlaybackComplete();
-      _controller.stop();
-    }
-
-    /// Play
-    if (widget.control == Control.play) {
-      unawaited(_controller.play());
-    }
-
-    /// Play reverse
-    if (widget.control == Control.playReverse) {
-      unawaited(_controller.playReverse());
-    }
-
-    /// Play from start
-    if (widget.control == Control.playFromStart) {
-      unawaited(_controller.forward(from: 0.0));
-    }
-
-    /// Play reverse from end
-    if (widget.control == Control.playReverseFromEnd) {
-      unawaited(_controller.reverse(from: 1.0));
-    }
-
-    /// Loop
-    if (widget.control == Control.loop) {
-      unawaited(_controller.loop());
-    }
-
-    /// Mirror
-    if ((widget.control == Control.mirror) && !_isControlSetToMirror) {
-      /// Keep track that the control is set to mirror. This is used to prevent
-      /// the animation from being mirrored again, if the widget is rebuilt.
-      _isControlSetToMirror = true;
-      unawaited(_controller.mirror());
+    switch (widget.control) {
+      case .stop:
+        _trackPlaybackComplete();
+        _controller.stop();
+      case .play:
+        unawaited(_controller.play());
+      case .playReverse:
+        unawaited(_controller.playReverse());
+      case .playFromStart:
+        unawaited(_controller.forward(from: 0.0));
+      case .playReverseFromEnd:
+        unawaited(_controller.reverse(from: 1.0));
+      case .loop:
+        unawaited(_controller.loop());
+      case .mirror:
+        if (!_isControlSetToMirror) {
+          /// Keep track that the control is set to mirror. This is used to
+          /// prevent the animation from being mirrored again, if the widget is
+          /// rebuilt.
+          _isControlSetToMirror = true;
+          unawaited(_controller.mirror());
+        }
     }
 
     /// Continuing a stopped animation in the same direction does not change its
     /// [AnimationStatus]. That is why [_onAnimationStatus] does not notice it.
-    if (widget.control != Control.stop && _controller.isAnimating) {
+    if (widget.control != .stop && _controller.isAnimating) {
       _trackPlaybackStart();
     }
 
     /// Reset mirror tracking if the control instruction is not mirror.
-    if (widget.control != Control.mirror) {
+    if (widget.control != .mirror) {
       _isControlSetToMirror = false;
       _isFinishingMirrorReverse = false;
     }
@@ -282,8 +266,8 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
     /// The way back of a mirror animation is finished: turn around. This is not
     /// the end of the animation, so there is nothing to notify.
     if (_isFinishingMirrorReverse &&
-        widget.control == Control.mirror &&
-        status == AnimationStatus.dismissed) {
+        widget.control == .mirror &&
+        status == .dismissed) {
       _isFinishingMirrorReverse = false;
       unawaited(_controller.mirror());
       return;
@@ -293,12 +277,11 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
     widget.animationStatusListener?.call(status);
 
     /// Check the animation status and notify the listeners accordingly.
-    if (status == AnimationStatus.forward ||
-        status == AnimationStatus.reverse) {
-      _trackPlaybackStart();
-    } else if (status == AnimationStatus.dismissed ||
-        status == AnimationStatus.completed) {
-      _trackPlaybackComplete();
+    switch (status) {
+      case .forward || .reverse:
+        _trackPlaybackStart();
+      case .dismissed || .completed:
+        _trackPlaybackComplete();
     }
   }
 

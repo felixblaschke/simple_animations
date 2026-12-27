@@ -3,17 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../brand.dart';
 
 /// Moves the [child] along a vertical line.
-class Elevator extends StatelessWidget {
-  const Elevator({required this.height, required this.child, super.key});
-
+class const Elevator({
   /// 0.0 is the bottom and 1.0 is the top. The curve may exceed these values.
-  final double height;
-  final Widget child;
-
+  required final double height,
+  required final Widget child,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
-      fit: StackFit.expand,
+      fit: .expand,
       children: [
         Center(
           child: Container(width: 3, color: brandDark.withValues(alpha: 0.2)),
@@ -25,11 +24,8 @@ class Elevator extends StatelessWidget {
   }
 }
 
-class ElevatorCar extends StatelessWidget {
-  const ElevatorCar({required this.index, super.key});
-
-  final int index;
-
+class const ElevatorCar({required final int index, super.key})
+    extends StatelessWidget {
   static const _colors = [brandDark, brandYellow, Colors.white];
 
   @override
@@ -41,7 +37,7 @@ class ElevatorCar extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: _colors[index % _colors.length],
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: .circular(8),
           ),
         ),
       ),
