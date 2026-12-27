@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Wrapper widget for displaying developer tooling that will
 /// assist your while creating custom animation.
@@ -62,7 +62,7 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                       widget.position == AnimationDeveloperToolsPosition.top
                       ? Alignment.topCenter
                       : Alignment.bottomCenter,
-                  child: Container(
+                  child: Material(
                     color: Colors.black.withValues(alpha: 0.8),
                     child: controller == null
                         ? Container(
@@ -209,9 +209,8 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
     controller!.addListener(() => setState(() {}));
     baseDuration = controller!.duration ?? const Duration(seconds: 1);
     currentDuration = baseDuration;
-    Future<void>.delayed(
-      const Duration(milliseconds: 100),
-    ).then((_) => _updateController());
+    Future<void>.delayed(const Duration(milliseconds: 100))
+        .then((_) => _updateController());
   }
 
   void _play() {

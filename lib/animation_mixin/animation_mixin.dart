@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
+
 import '../animation_developer_tools/animation_developer_tools.dart';
 
 /// Extends your state class with the ability to manage an arbitrary number

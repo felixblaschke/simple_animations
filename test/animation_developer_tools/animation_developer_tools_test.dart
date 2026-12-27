@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() {
@@ -63,6 +65,29 @@ void main() {
     await tester.tap(find.byIcon(Icons.fast_forward));
     await tester.pump();
     expect(find.text('2x'), findsOneWidget);
+  });
+
+  testWidgets('AnimationDeveloperTools works without a material_ui ancestor', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      legacy.MaterialApp(
+        home: legacy.Scaffold(
+          body: AnimationDeveloperTools(
+            child: CustomAnimationBuilder<int>(
+              developerMode: true,
+              duration: const Duration(seconds: 10),
+              tween: IntTween(begin: 0, end: 100),
+              builder: (context, value, child) => Text('$value'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(Slider), findsOneWidget);
   });
 
   testWidgets('AnimationDeveloperTools updates slider bounds', (

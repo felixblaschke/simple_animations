@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 /// Instruction for the [CustomAnimationBuilder]
