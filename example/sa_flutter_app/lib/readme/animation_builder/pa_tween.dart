@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Animate a color from red to blue
 var colorTween = ColorTween(begin: Colors.red, end: Colors.blue);

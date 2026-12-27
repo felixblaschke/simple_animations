@@ -62,7 +62,7 @@ Animation Builder widgets are a powerful way to create custom animations.
 ```dart
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 class ResizeCubeAnimation extends StatelessWidget {
@@ -139,7 +139,7 @@ Movie Tween combines multiple tweens into one, including timeline control and va
 
 <!-- #code example/sa_flutter_app/lib/readme/movie_tween.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 // Simple staggered tween
@@ -191,7 +191,7 @@ No more boilerplate code.
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_mixin.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 class MyWidget extends StatefulWidget {
@@ -260,7 +260,7 @@ The `tween` describes your animation. It usually changes a value from A to B. Tw
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/pa_tween.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Animate a color from red to blue
 var colorTween = ColorTween(begin: Colors.red, end: Colors.blue);
@@ -298,7 +298,7 @@ The PlayAnimationBuilder is a widget that plays an animation once.
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/pa_basic.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 // Use type `Color?` because ColorTween produces type `Color?`
@@ -324,7 +324,7 @@ The delay is ignored when `developerMode` is enabled because the [Animation Deve
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/pa_delay.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = PlayAnimationBuilder<Color?>(
@@ -347,7 +347,7 @@ Flutter comes with a set of predefined curves inside the `Curves` class.
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/pa_curve.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = PlayAnimationBuilder<Color?>(
@@ -367,7 +367,7 @@ You can react to the animation status by setting callbacks.
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/pa_lifecycle.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = PlayAnimationBuilder<Color?>(
@@ -390,7 +390,7 @@ It will not rebuild when the animated value changes, which improves performance.
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/pa_child.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = PlayAnimationBuilder<Color?>(
@@ -422,7 +422,7 @@ You can [watch this introduction](https://www.youtube.com/watch?v=kn0EOS-ZiIc) t
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/example_play_animation.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -469,7 +469,7 @@ A `LoopAnimationBuilder` repeatedly plays the animation from the start to the en
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/loop_animation.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = LoopAnimationBuilder<Color?>(
@@ -492,7 +492,7 @@ A `MirrorAnimationBuilder` repeatedly plays the animation from the start to the 
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/mirror_animation.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = MirrorAnimationBuilder<Color?>(
@@ -533,7 +533,7 @@ When `developerMode` is enabled, `CustomAnimationBuilder` does not apply the `co
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/example_control.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -586,7 +586,7 @@ By default, the animation starts from the beginning (`0.0`). You can change this
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/start_position.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = CustomAnimationBuilder<Color?>(
@@ -607,7 +607,7 @@ You can react to the animation status by setting callbacks.
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/ca_lifecycle.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = CustomAnimationBuilder<Color?>(
@@ -628,7 +628,7 @@ It's also possible to directly access the `AnimationStatusListener` of the inter
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_builder/animation_status.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 var widget = CustomAnimationBuilder<Color?>(
@@ -1040,7 +1040,7 @@ Create an `AnimationController` by adding `AnimationMixin` to your stateful widg
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_mixin/basic.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 class MyAnimatedWidget extends StatefulWidget {
@@ -1086,7 +1086,7 @@ First, create a class variable of type `AnimationController`. Then call `createC
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_mixin/managed1.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 class MyAnimatedWidget extends StatefulWidget {
@@ -1124,7 +1124,7 @@ Create as many managed AnimationController instances as needed. `AnimationMixin`
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_mixin/managed2.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 class MyAnimatedWidget extends StatefulWidget {
@@ -1199,7 +1199,7 @@ Passing `duration` updates the controller's `duration` property. Future playback
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_controller_extension/shortcuts.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void someFunction(AnimationController controller) {
@@ -1225,7 +1225,7 @@ Wrap your UI with the `AnimationDeveloperTools` widget.
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_developer_tools/intro.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 class MyPage extends StatelessWidget {
@@ -1272,7 +1272,7 @@ With `developerMode` enabled, the developer toolbar drives the animation. The wi
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_developer_tools/animation_builder.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(const MaterialApp(home: Scaffold(body: MyPage())));
@@ -1312,7 +1312,7 @@ If your stateful widget uses `AnimationMixin` to manage your `AnimationControlle
 
 <!-- #code example/sa_flutter_app/lib/readme/animation_developer_tools/animation_mixin.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(const MyApp());

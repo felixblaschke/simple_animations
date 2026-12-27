@@ -37,7 +37,7 @@ Animates the size of a square within a stateless widget.
 
 <!-- #code sa_flutter_app/lib/example/sa1.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -76,7 +76,7 @@ This example demonstrates the usage of a child widget along with `PlayAnimationB
 
 <!-- #code sa_flutter_app/lib/example/sa2.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -116,7 +116,7 @@ This example demonstrates a non-linear animation. A pink square increases it's s
 
 <!-- #code sa_flutter_app/lib/example/sa3.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -151,7 +151,7 @@ This example demonstrates an animation that waits for two seconds before it star
 
 <!-- #code sa_flutter_app/lib/example/sa4.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -187,7 +187,7 @@ Animation that repeatly pops up a text.
 
 <!-- #code sa_flutter_app/lib/example/sa5.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -223,7 +223,7 @@ This examples endlessly moves a green box from left to right.
 
 <!-- #code sa_flutter_app/lib/example/sa6.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -262,7 +262,7 @@ Example of a pulsing square created with a fully configured `CustomAnimationBuil
 
 <!-- #code sa_flutter_app/lib/example/sa7.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -314,7 +314,7 @@ This example demonstrates the usage of `CustomAnimationBuilder` in a stateful wi
 
 <!-- #code sa_flutter_app/lib/example/sa8.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(
@@ -376,7 +376,7 @@ This example animates width, height and color of a box.
 
 <!-- #code sa_flutter_app/lib/example/movietween1.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(const MyApp());
@@ -436,7 +436,7 @@ This example moves a box clockwise in a rectangular pattern.
 
 <!-- #code sa_flutter_app/lib/example/movietween2.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(const MyApp());
@@ -500,7 +500,7 @@ This example combines aspects of the examples above, including chaining and mult
 
 <!-- #code sa_flutter_app/lib/example/movietween3.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(const MyApp());
@@ -587,7 +587,7 @@ This example shows a complete app that uses `AnimationMixin` in a simple way.
 
 <!-- #code sa_flutter_app/lib/example/am1.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(const MaterialApp(home: Page()));
@@ -646,7 +646,7 @@ This example uses 3 unique `AnimationController` instances to animate width, hei
 
 <!-- #code sa_flutter_app/lib/example/am2.dart -->
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() => runApp(const MaterialApp(home: Page()));
