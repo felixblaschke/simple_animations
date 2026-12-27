@@ -200,9 +200,9 @@ class MovieTween extends Animatable<Movie> {
     if (matchInScene != null) {
       /// The current time [t] matches directly a scene object.
       /// The tween can be queried for the value.
-      final localT =
-          (t - matchInScene.begin).toDouble() /
-          (matchInScene.end - matchInScene.begin).toDouble();
+      /// A scene without a duration instantly reaches its end.
+      final length = matchInScene.end - matchInScene.begin;
+      final localT = length == 0 ? 1.0 : (t - matchInScene.begin) / length;
       valueMap[property] = matchInScene.tween
           .chain(CurveTween(curve: matchInScene.curve))
           .transform(localT);

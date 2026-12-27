@@ -109,6 +109,40 @@ void main() {
     });
   });
 
+  group('Delay', () {
+    Widget delayed(Control control) => CustomAnimationBuilder<double>(
+      control: control,
+      delay: oneSecond,
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: oneSecond,
+      builder: showValue,
+    );
+
+    testWidgets('applies to the initial control', (tester) async {
+      await tester.pumpWidget(delayed(Control.playReverseFromEnd));
+      await tester.pump(ms(900));
+      expect(shownValue(tester), 0.0);
+
+      await tester.pump(ms(100));
+      await tester.pump(ms(200));
+      expect(shownValue(tester), isAbout(0.8));
+    });
+
+    testWidgets('is skipped when the control changes', (tester) async {
+      await tester.pumpWidget(delayed(Control.stop));
+      await tester.pump(ms(500));
+
+      await tester.pumpWidget(delayed(Control.playFromStart));
+      await tester.pump(ms(400));
+      expect(shownValue(tester), isAbout(0.4));
+
+      // The delay is not applied later on.
+      await tester.pump(ms(300));
+      await tester.pump(ms(100));
+      expect(shownValue(tester), isAbout(0.8));
+    });
+  });
+
   group('Start position', () {
     testWidgets('defines where the animation begins', (tester) async {
       await tester.pumpWidget(animation(Control.play, startPosition: 0.5));

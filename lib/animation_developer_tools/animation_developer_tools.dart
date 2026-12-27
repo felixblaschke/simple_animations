@@ -37,6 +37,9 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
   AnimationController? controller;
   Duration? baseDuration;
   Duration? currentDuration;
+
+  /// The duration that was set to the [controller] by the developer tools.
+  Duration? appliedDuration;
   var play = true;
   var lowerBounds = 0.0;
   var upperBounds = 1.0;
@@ -211,16 +214,33 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
   }
 
   void _obtainController(AnimationController animationController) {
-    controller = animationController;
-    controller!.addListener(() => setState(() {}));
-    baseDuration = controller!.duration ?? const Duration(seconds: 1);
-    currentDuration = baseDuration;
+    if (controller == animationController) {
+      _updateBaseDuration();
+    } else {
+      controller = animationController;
+      controller!.addListener(() => setState(() {}));
+      baseDuration = controller!.duration ?? const Duration(seconds: 1);
+      currentDuration = baseDuration;
+      appliedDuration = null;
+    }
     Future<void>.delayed(const Duration(milliseconds: 100)).then((_) {
       // The animation might be gone in the meantime.
       if (mounted && controller == animationController) {
         _updateController();
       }
     });
+  }
+
+  /// Adopts a changed duration of the animation, but keeps the selected speed.
+  void _updateBaseDuration() {
+    final duration = controller!.duration;
+    if (duration == null || duration == appliedDuration) {
+      return;
+    }
+    final slowdown =
+        currentDuration!.inMicroseconds / baseDuration!.inMicroseconds;
+    baseDuration = duration;
+    currentDuration = duration * slowdown;
   }
 
   void _releaseController(AnimationController animationController) {
@@ -245,11 +265,12 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
     if (!play) {
       controller!.stop();
     } else {
-      controller!.duration = Duration(
+      appliedDuration = Duration(
         microseconds:
             (currentDuration!.inMicroseconds * (upperBounds - lowerBounds))
                 .round(),
       );
+      controller!.duration = appliedDuration;
       controller!.repeat(min: lowerBounds, max: upperBounds, reverse: false);
     }
   }

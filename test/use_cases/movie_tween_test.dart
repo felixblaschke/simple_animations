@@ -180,16 +180,15 @@ void main() {
       expect(valueAt(movie, 1500), isAbout(100));
     });
 
-    // Fails at the very moment of the scene.
     test('without a duration to change a value instantly', () {
       final movie = MovieTween()
         ..tween('x', toHundred, begin: oneSecond, duration: Duration.zero)
         ..scene(duration: oneSecond * 2);
 
       expect(valueAt(movie, 500), isAbout(0));
-      expect(valueAt(movie, 1000), anyOf(isAbout(0), isAbout(100)));
+      expect(valueAt(movie, 1000), isAbout(100));
       expect(valueAt(movie, 1500), isAbout(100));
-    }, skip: knownIssue);
+    });
   });
 
   group('Fill the gaps', () {

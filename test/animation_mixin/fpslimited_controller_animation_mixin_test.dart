@@ -48,5 +48,6 @@ class _TestWidgetState extends State<TestWidget> with AnimationMixin {
   }
 }
 
-// because of the frame limiting the test wont compute much
-const expectedValues = [1000, 1000];
+// because of the frame limiting the test wont compute much, except for the
+// final value
+const expectedValues = [1000, 1000, 1100];

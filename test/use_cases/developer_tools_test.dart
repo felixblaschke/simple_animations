@@ -5,33 +5,34 @@ import 'package:simple_animations/simple_animations.dart';
 import 'support.dart';
 
 final tween = Tween(begin: 0.0, end: 1.0);
-const duration = Duration(seconds: 10);
+const defaultDuration = Duration(seconds: 10);
 
-Widget playAnimation() => PlayAnimationBuilder(
-  tween: tween,
-  duration: duration,
-  developerMode: true,
-  builder: showValue,
-);
+Widget playAnimation({Duration duration = defaultDuration}) =>
+    PlayAnimationBuilder(
+      tween: tween,
+      duration: duration,
+      developerMode: true,
+      builder: showValue,
+    );
 
 final animations = <String, Widget Function()>{
   'PlayAnimationBuilder': playAnimation,
   'LoopAnimationBuilder': () => LoopAnimationBuilder(
     tween: tween,
-    duration: duration,
+    duration: defaultDuration,
     developerMode: true,
     builder: showValue,
   ),
   'MirrorAnimationBuilder': () => MirrorAnimationBuilder(
     tween: tween,
-    duration: duration,
+    duration: defaultDuration,
     developerMode: true,
     builder: showValue,
   ),
   'CustomAnimationBuilder ignoring control and delay': () =>
       CustomAnimationBuilder(
         tween: tween,
-        duration: duration,
+        duration: defaultDuration,
         control: Control.stop,
         delay: const Duration(seconds: 30),
         developerMode: true,
@@ -41,7 +42,7 @@ final animations = <String, Widget Function()>{
     late AnimationController controller;
     return MixinWidget(
       init: (state) {
-        controller = state.controller..duration = duration;
+        controller = state.controller..duration = defaultDuration;
         state.enableDeveloperMode(controller);
       },
       value: () => controller.value,
@@ -217,13 +218,30 @@ void main() {
     );
   });
 
-  // Each rebuild resets the speed.
   testWidgets('keep the speed after a hot reload', (tester) async {
     await open(tester, app(playAnimation()));
     await tapButton(tester, Icons.fast_rewind);
 
     await open(tester, app(playAnimation()));
+    final value = shownValue(tester);
     await tester.pump(oneSecond);
     expect(find.text('1/2x'), findsOneWidget);
-  }, skip: knownIssue);
+    expect(shownValue(tester) - value, isAbout(0.05));
+  });
+
+  testWidgets('adopt a duration that was edited with hot reload', (
+    tester,
+  ) async {
+    await open(tester, app(playAnimation()));
+    await tapButton(tester, Icons.fast_rewind);
+
+    // Several rebuilds must not slow it down further.
+    for (var i = 0; i < 3; i++) {
+      await open(tester, app(playAnimation(duration: oneSecond * 4)));
+    }
+    expect(find.text('1/2x'), findsOneWidget);
+    final value = shownValue(tester);
+    await tester.pump(oneSecond);
+    expect(shownValue(tester) - value, isAbout(1 / 8));
+  });
 }

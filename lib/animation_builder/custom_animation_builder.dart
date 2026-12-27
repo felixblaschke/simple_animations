@@ -179,6 +179,15 @@ class _CustomAnimationBuilderState<T> extends State<CustomAnimationBuilder<T>>
     /// changed.
     _buildAnimation();
 
+    /// Keep waiting for the delay. Only a changed [control] takes effect
+    /// immediately and replaces the delayed instruction.
+    final isWaiting = _delayTimer?.isActive ?? false;
+    if (isWaiting && widget.control == oldWidget.control) {
+      super.didUpdateWidget(oldWidget);
+      return;
+    }
+    _delayTimer?.cancel();
+
     /// Apply the control instruction because [control] might have changed.
     final wasMirroring = _isControlSetToMirror;
     _applyControlInstruction();

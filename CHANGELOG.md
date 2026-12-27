@@ -3,6 +3,10 @@
 - Migrate from the deprecated `package:flutter/material.dart` to `material_ui`, which is now a dependency.
 - Fix `AnimationDeveloperTools` failing with "No Material widget found" in apps using `material_ui`.
 - Fix `MirrorAnimationBuilder` and `Control.mirror` ignoring a changed `duration` while the animation is running.
+- Fix animations with a limited frame rate (`fps`) stopping short of their final value.
+- Fix `delay` being skipped when the parent widget rebuilds.
+- Fix `MovieTween` failing for scenes with a duration of zero.
+- Fix `AnimationDeveloperTools` resetting the selected speed on hot reload.
 - Fix `AnimationDeveloperTools` accessing the `AnimationController` of an already removed animation.
 - Fix `AnimationDeveloperTools` toolbar overflowing in narrow spaces.
 - Raise minimum versions to match `material_ui` (`sdk: ^3.13.0` and `flutter: >=3.47.0`).

@@ -198,7 +198,6 @@ void main() {
       expect(shownValue(tester), isAbout(0.5));
     });
 
-    // The rebuild starts the animation immediately.
     testWidgets('keeps waiting for the delay when its parent rebuilds', (
       tester,
     ) async {
@@ -208,7 +207,11 @@ void main() {
       await tester.pumpWidget(play(delay: oneSecond));
       await tester.pump(ms(500));
       expect(shownValue(tester), 0.0);
-    }, skip: knownIssue);
+
+      await tester.pump(ms(400));
+      await tester.pump(ms(500));
+      expect(shownValue(tester), isAbout(0.5));
+    });
 
     testWidgets('can be removed while waiting for the delay', (tester) async {
       await tester.pumpWidget(play(delay: oneSecond));
@@ -238,14 +241,13 @@ void main() {
       expect(events, ['started', 'completed']);
     });
 
-    // The last frames are dropped, so it stops short of the end.
     testWidgets('reaches the end with a limited frame rate', (tester) async {
       await tester.pumpWidget(play(fps: 8));
       for (var i = 0; i < 100; i++) {
         await tester.pump(ms(16));
       }
       expect(shownValue(tester), 1.0);
-    }, skip: knownIssue);
+    });
 
     testWidgets('is recycled without a key and restarts with a new key', (
       tester,
