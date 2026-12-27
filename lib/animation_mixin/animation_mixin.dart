@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
+
 import '../animation_developer_tools/animation_developer_tools.dart';
 
 /// Extends your state class with the ability to manage an arbitrary number
@@ -19,6 +20,10 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
 
   final _controllerInstances = <AnimationController>[];
 
+  /// Connections to the [AnimationDeveloperTools] by controller.
+  final _developerModeTransfers =
+      <AnimationController, AnimationControllerTransfer>{};
+
   /// Returns the main [AnimationController] instance for this state class.
   AnimationController get controller {
     _mainControllerInstance ??= _newAnimationController();
@@ -34,7 +39,10 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
       transfer != null,
       'Please place an AnimationDeveloperTools widget inside the widget tree',
     );
-    transfer?.controllerProvider(controller);
+    if (transfer != null) {
+      _developerModeTransfers[controller] = transfer;
+      transfer.controllerProvider(controller);
+    }
   }
 
   /// Creates an additional [AnimationController] instance that gets initialized
@@ -72,9 +80,12 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
 
     controller.addListener(() {
       final now = DateTime.now();
-      if (lastUpdateEmitted.isBefore(
+      final isFrameDue = lastUpdateEmitted.isBefore(
         now.subtract(Duration(milliseconds: frameTimeMs)),
-      )) {
+      );
+      // Never skip the final frame, otherwise the animation would stop short of
+      // its end.
+      if (isFrameDue || !controller.isAnimating) {
         lastUpdateEmitted = DateTime.now();
         setState(() {});
       }
@@ -162,6 +173,10 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
 
   @override
   void dispose() {
+    // Disconnect from the developer tools
+    _developerModeTransfers.forEach((controller, transfer) {
+      transfer.onControllerDisposed?.call(controller);
+    });
     // Added disposing for created entities
     _mainControllerInstance?.dispose();
     for (var instance in _controllerInstances) {
@@ -216,11 +231,11 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T>
 // class name leaks into stack traces and error messages and that name would be
 // confusing. Instead we use the less precise but more anodyne "_WidgetTicker",
 // which attracts less attention.
-class _WidgetTicker extends Ticker {
-  _WidgetTicker(super.onTick, this._creator, {super.debugLabel});
-
-  final AnimationMixin _creator;
-
+class _WidgetTicker(
+  super.onTick,
+  final AnimationMixin _creator, {
+  super.debugLabel,
+}) extends Ticker {
   @override
   void dispose() {
     _creator._removeTicker(this);

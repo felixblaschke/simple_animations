@@ -4,28 +4,66 @@ on: [push]
 
 jobs:
   tests:
-    name: Unit tests
+    name: Checks and unit tests
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v1
-      - uses: actions/setup-java@v1
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
         with:
-          java-version: '12.x'
-      - uses: subosito/flutter-action@v1
-        with:
-          channel: 'stable'
+          channel: stable
 
-      # simple_animations  
-      - name: simple_animations / Remove example
-        run: rm -rf example/
-        working-directory: .
+      - name: Get dependencies
+        run: |
+          flutter pub get
+          flutter pub get --directory example/sa_flutter_app
 
-      - name: simple_animations / Get dependencies
-        run: flutter pub get
-        working-directory: .
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test tool example
 
-      - name: simple_animations / Run tests
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Check generated Markdown
+        run: |
+          dart run tool/update_readme.dart
+          git diff --exit-code README.md doc example/example.md
+
+      - name: Run tests
         run: flutter test
-        working-directory: .
-        
+
+  publish-example:
+    name: Publish example app to GitHub Pages
+    needs: tests
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    concurrency:
+      group: pages
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Build web version
+        working-directory: example/sa_flutter_app
+        run: flutter build web --base-href /simple_animations/ --no-web-resources-cdn
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: example/sa_flutter_app/build/web
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

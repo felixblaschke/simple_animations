@@ -1,3 +1,24 @@
+## 5.4.0
+
+- Migrate from the deprecated `package:flutter/material.dart` to `material_ui`, which is now a dependency.
+- Fix `AnimationDeveloperTools` failing with "No Material widget found" in apps using `material_ui`.
+- Fix `MirrorAnimationBuilder` and `Control.mirror` ignoring a changed `duration` while the animation is running.
+- Fix animations with a limited frame rate (`fps`) stopping short of their final value.
+- Fix `delay` being skipped when the parent widget rebuilds.
+- Fix `onStarted` and `onCompleted` not being called when a stopped animation continues in the same direction.
+- Document that `onCompleted` is also called when the animation is stopped with `Control.stop`.
+- Fix `MovieTween` failing for scenes with a duration of zero.
+- Fix `AnimationDeveloperTools` resetting the selected speed on hot reload.
+- Fix `AnimationDeveloperTools` accessing the `AnimationController` of an already removed animation.
+- Fix `AnimationDeveloperTools` toolbar overflowing in narrow spaces.
+- Raise minimum versions to match `material_ui` (`sdk: ^3.13.0` and `flutter: >=3.47.0`).
+- Fix ambiguous links in the README table of contents.
+- Fix README examples for `MovieTween` that failed because of missing durations.
+- Rework the example app into an interactive magazine that lets you explore the features of the package. It is also available [on the web](https://felixblaschke.github.io/simple_animations/).
+- Reduce the download size of the package from 4 MB to less than 50 KB by leaving out images and the example app.
+- Shorten the README and add a [step by step guide](https://github.com/felixblaschke/simple_animations/blob/main/doc/first_animation.md) for your first animation. The details moved to the [reference](https://github.com/felixblaschke/simple_animations/blob/main/doc/reference.md).
+- Rework all tests to be driven by use cases, based on the behavior promised by README and API documentation.
+
 ## 5.3.0
 
 - Align project constraints with the latest Flutter release baseline. (`sdk: ^3.12.0`, `flutter: >=3.44.0` and `flutter_lints` `^6.0.0`).

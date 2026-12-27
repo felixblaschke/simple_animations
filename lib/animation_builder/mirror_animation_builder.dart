@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 /// Plays an animation with a given [tween] and [duration] forward, then
@@ -40,7 +40,7 @@ class MirrorAnimationBuilder<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomAnimationBuilder<T>(
       builder: builder,
-      control: Control.mirror,
+      control: .mirror,
       tween: tween,
       duration: duration,
       curve: curve,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Wrapper widget for displaying developer tooling that will
 /// assist your while creating custom animation.
@@ -13,7 +13,7 @@ class AnimationDeveloperTools extends StatefulWidget {
   const AnimationDeveloperTools({
     super.key,
     required this.child,
-    this.position = AnimationDeveloperToolsPosition.top,
+    this.position = .top,
   });
 
   @override
@@ -37,6 +37,9 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
   AnimationController? controller;
   Duration? baseDuration;
   Duration? currentDuration;
+
+  /// The duration that was set to the [controller] by the developer tools.
+  Duration? appliedDuration;
   var play = true;
   var lowerBounds = 0.0;
   var upperBounds = 1.0;
@@ -52,22 +55,22 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
             Positioned.fill(
               child: AnimationControllerTransfer(
                 controllerProvider: _obtainController,
+                onControllerDisposed: _releaseController,
                 child: widget.child,
               ),
             ),
-            if (widget.position != AnimationDeveloperToolsPosition.hidden)
+            if (widget.position != .hidden)
               Positioned.fill(
                 child: Align(
-                  alignment:
-                      widget.position == AnimationDeveloperToolsPosition.top
-                      ? Alignment.topCenter
-                      : Alignment.bottomCenter,
-                  child: Container(
+                  alignment: widget.position == .top
+                      ? .topCenter
+                      : .bottomCenter,
+                  child: Material(
                     color: Colors.black.withValues(alpha: 0.8),
                     child: controller == null
                         ? Container(
-                            padding: const EdgeInsets.all(8.0),
-                            alignment: Alignment.center,
+                            padding: const .all(8.0),
+                            alignment: .center,
                             height: 50,
                             child: const Text(
                               'Waiting for widget to enable Developer Mode...',
@@ -75,62 +78,65 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                             ),
                           )
                         : Flex(
-                            direction: smallScreen
-                                ? Axis.vertical
-                                : Axis.horizontal,
-                            mainAxisSize: MainAxisSize.min,
+                            direction: smallScreen ? .vertical : .horizontal,
+                            mainAxisSize: .min,
                             children: [
                               smallScreen
                                   ? _buildSlider()
                                   : Expanded(flex: 1, child: _buildSlider()),
                               SizedBox(
                                 height: 50,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    _ToolbarButton(
-                                      onTap: _play,
-                                      icon: Icons.play_arrow,
-                                      active: play,
-                                    ),
-                                    _ToolbarButton(
-                                      onTap: () => _speed(2),
-                                      icon: Icons.fast_rewind,
-                                      active: currentDuration! > baseDuration!,
-                                    ),
-                                    Container(
-                                      alignment: Alignment.center,
-                                      width: 50,
-                                      child: Text(
-                                        '${_currentSpeedFactor()}x',
-                                        style: TextStyle(
-                                          color: Colors.white.withValues(
-                                            alpha: 0.7,
+                                child: FittedBox(
+                                  fit: .scaleDown,
+                                  child: Row(
+                                    mainAxisSize: .min,
+                                    children: [
+                                      _ToolbarButton(
+                                        onTap: _play,
+                                        icon: Icons.play_arrow,
+                                        active: play,
+                                      ),
+                                      _ToolbarButton(
+                                        onTap: () => _speed(2),
+                                        icon: Icons.fast_rewind,
+                                        active:
+                                            currentDuration! > baseDuration!,
+                                      ),
+                                      Container(
+                                        alignment: .center,
+                                        width: 50,
+                                        child: Text(
+                                          '${_currentSpeedFactor()}x',
+                                          style: TextStyle(
+                                            color: Colors.white.withValues(
+                                              alpha: 0.7,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    _ToolbarButton(
-                                      onTap: () => _speed(0.5),
-                                      icon: Icons.fast_forward,
-                                      active: currentDuration! < baseDuration!,
-                                    ),
-                                    Container(width: 32),
-                                    Transform.scale(
-                                      scale: -1,
-                                      child: _ToolbarButton(
-                                        onTap: () => _lowerBounds(),
-                                        icon: Icons.keyboard_tab,
-                                        active: lowerBounds != 0.0,
+                                      _ToolbarButton(
+                                        onTap: () => _speed(0.5),
+                                        icon: Icons.fast_forward,
+                                        active:
+                                            currentDuration! < baseDuration!,
                                       ),
-                                    ),
-                                    _ToolbarButton(
-                                      onTap: () => _upperBounds(),
-                                      icon: Icons.keyboard_tab,
-                                      active: upperBounds != 1.0,
-                                    ),
-                                    Container(width: 16),
-                                  ],
+                                      Container(width: 32),
+                                      Transform.scale(
+                                        scale: -1,
+                                        child: _ToolbarButton(
+                                          onTap: () => _lowerBounds(),
+                                          icon: Icons.keyboard_tab,
+                                          active: lowerBounds != 0.0,
+                                        ),
+                                      ),
+                                      _ToolbarButton(
+                                        onTap: () => _upperBounds(),
+                                        icon: Icons.keyboard_tab,
+                                        active: upperBounds != 1.0,
+                                      ),
+                                      Container(width: 16),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],
@@ -154,9 +160,9 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
               if (lowerBounds > 0 || upperBounds < 1)
                 Positioned.fill(
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: .centerLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(
+                      padding: .only(
                         left: 24 + lowerBounds * (constraints.maxWidth - 48),
                       ),
                       child: Container(
@@ -165,10 +171,8 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
                             (upperBounds - lowerBounds),
                         height: 30,
                         decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(4),
-                          ),
-                          border: Border.all(color: Colors.white, width: 2),
+                          borderRadius: const .all(.circular(4)),
+                          border: .all(color: Colors.white, width: 2),
                         ),
                       ),
                     ),
@@ -205,13 +209,46 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
   }
 
   void _obtainController(AnimationController animationController) {
-    controller = animationController;
-    controller!.addListener(() => setState(() {}));
-    baseDuration = controller!.duration ?? const Duration(seconds: 1);
-    currentDuration = baseDuration;
-    Future<void>.delayed(
-      const Duration(milliseconds: 100),
-    ).then((_) => _updateController());
+    if (controller == animationController) {
+      _updateBaseDuration();
+    } else {
+      controller = animationController;
+      controller!.addListener(() => setState(() {}));
+      baseDuration = controller!.duration ?? const Duration(seconds: 1);
+      currentDuration = baseDuration;
+      appliedDuration = null;
+    }
+    Future<void>.delayed(const Duration(milliseconds: 100)).then((_) {
+      // The animation might be gone in the meantime.
+      if (mounted && controller == animationController) {
+        _updateController();
+      }
+    });
+  }
+
+  /// Adopts a changed duration of the animation, but keeps the selected speed.
+  void _updateBaseDuration() {
+    final duration = controller!.duration;
+    if (duration == null || duration == appliedDuration) {
+      return;
+    }
+    final slowdown =
+        currentDuration!.inMicroseconds / baseDuration!.inMicroseconds;
+    baseDuration = duration;
+    currentDuration = duration * slowdown;
+  }
+
+  void _releaseController(AnimationController animationController) {
+    if (controller != animationController) {
+      return;
+    }
+    controller = null;
+    // The widget tree is locked while widgets are disposed.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() {});
+      }
+    });
   }
 
   void _play() {
@@ -223,11 +260,12 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
     if (!play) {
       controller!.stop();
     } else {
-      controller!.duration = Duration(
+      appliedDuration = Duration(
         microseconds:
             (currentDuration!.inMicroseconds * (upperBounds - lowerBounds))
                 .round(),
       );
+      controller!.duration = appliedDuration;
       controller!.repeat(min: lowerBounds, max: upperBounds, reverse: false);
     }
   }
@@ -291,28 +329,22 @@ class _AnimationDeveloperToolsState extends State<AnimationDeveloperTools> {
   }
 }
 
-class _ToolbarButton extends StatelessWidget {
-  final GestureTapCallback onTap;
-  final IconData icon;
-  final bool active;
-
-  const _ToolbarButton({
-    required this.onTap,
-    required this.icon,
-    required this.active,
-  });
-
+class const _ToolbarButton({
+  required final GestureTapCallback onTap,
+  required final IconData icon,
+  required final bool active,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _GestureDetectorWithClickHover(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+        padding: const .symmetric(horizontal: 8.0),
         child: Container(
-          padding: const EdgeInsets.all(4),
+          padding: const .all(4),
           decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(4)),
-            border: Border.all(
+            borderRadius: const .all(.circular(4)),
+            border: .all(
               color: active ? Colors.white : Colors.transparent,
               width: 2,
             ),
@@ -325,21 +357,16 @@ class _ToolbarButton extends StatelessWidget {
   }
 }
 
-class _GestureDetectorWithClickHover extends StatelessWidget {
-  final GestureTapCallback onTap;
-  final Widget child;
-
-  const _GestureDetectorWithClickHover({
-    required this.onTap,
-    required this.child,
-  });
-
+class const _GestureDetectorWithClickHover({
+  required final GestureTapCallback onTap,
+  required final Widget child,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
-        behavior: HitTestBehavior.translucent,
+        behavior: .translucent,
         onTap: onTap,
         child: child,
       ),
@@ -350,14 +377,20 @@ class _GestureDetectorWithClickHover extends StatelessWidget {
 class AnimationControllerTransfer extends InheritedWidget {
   final void Function(AnimationController) controllerProvider;
 
+  /// Called when a controller, that was passed to [controllerProvider], gets
+  /// disposed.
+  final void Function(AnimationController)? onControllerDisposed;
+
   const AnimationControllerTransfer({
     super.key,
     required this.controllerProvider,
+    this.onControllerDisposed,
     required super.child,
   });
 
   @override
   bool updateShouldNotify(covariant AnimationControllerTransfer oldWidget) {
-    return oldWidget.controllerProvider != controllerProvider;
+    return oldWidget.controllerProvider != controllerProvider ||
+        oldWidget.onControllerDisposed != onControllerDisposed;
   }
 }

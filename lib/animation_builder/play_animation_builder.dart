@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 /// Plays an animation with a given [tween] and [duration] once.
@@ -7,7 +7,7 @@ class PlayAnimationBuilder<T> extends StatelessWidget {
     required this.tween,
     required this.duration,
     required this.builder,
-    this.delay = Duration.zero,
+    this.delay = .zero,
     this.curve = Curves.linear,
     this.child,
     this.fps,

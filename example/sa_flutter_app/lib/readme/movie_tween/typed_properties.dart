@@ -1,6 +1,6 @@
 // ignore_for_file: unused_local_variable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void createTween() {
@@ -9,8 +9,16 @@ void createTween() {
   final color = MovieTweenProperty<Color?>();
 
   final tween = MovieTween()
-    ..tween<double>(width, Tween(begin: 0.0, end: 100.0))
-    ..tween<Color?>(color, ColorTween(begin: Colors.red, end: Colors.blue));
+    ..tween<double>(
+      width,
+      Tween(begin: 0.0, end: 100.0),
+      duration: const Duration(seconds: 1),
+    )
+    ..tween<Color?>(
+      color,
+      ColorTween(begin: Colors.red, end: Colors.blue),
+      duration: const Duration(seconds: 1),
+    );
 
   final movie = tween.transform(0.5);
 

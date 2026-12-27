@@ -1,40 +1,53 @@
-import 'package:flutter/material.dart';
-import 'package:simple_animations/simple_animations.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(const MaterialApp(home: Scaffold(body: MyPage())));
+import 'brand.dart';
+import 'intro/intro.dart';
+import 'magazine/magazine.dart';
+
+void main() => runApp(const MyApp());
+
+class const MyApp({super.key}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'simple animations',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: brandBlue),
+      home: const HomePage(),
+    );
+  }
 }
 
-class MyPage extends StatelessWidget {
-  const MyPage({super.key});
+/// Plays the [Intro] and reveals the [Magazine] behind it.
+class const HomePage({super.key}) extends StatefulWidget {
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  var _showIntro = true;
+  var _showMagazine = false;
 
   @override
   Widget build(BuildContext context) {
-    final width = MovieTweenProperty<double>();
+    // Respect the system setting to reduce motion
+    final skipIntro = MediaQuery.disableAnimationsOf(context);
 
-    final movieTween = MovieTween()
-      ..tween<double>(
-        width,
-        Tween(begin: 100.0, end: 200.0),
-        duration: const Duration(seconds: 2),
-      ).thenTween(
-        width,
-        Tween(begin: 200.0, end: 500.0),
-        duration: const Duration(seconds: 1),
-      );
-
-    return Center(
-      child: PlayAnimationBuilder<Movie>(
-        tween: movieTween,
-        duration: movieTween.duration,
-        builder: (context, movie, _) {
-          return Container(
-            width: width.from(movie),
-            height: 200.0,
-            color: Colors.red,
-          );
-        },
-      ),
+    return Stack(
+      children: [
+        if (_showMagazine || skipIntro)
+          Magazine(
+            onReplayIntro: () => setState(() {
+              _showIntro = true;
+              _showMagazine = false;
+            }),
+          ),
+        if (_showIntro && !skipIntro)
+          Intro(
+            onLeave: () => setState(() => _showMagazine = true),
+            onGone: () => setState(() => _showIntro = false),
+          ),
+      ],
     );
   }
 }
