@@ -14,7 +14,7 @@
 - Raise minimum versions to match `material_ui` (`sdk: ^3.13.0` and `flutter: >=3.47.0`).
 - Fix ambiguous links in the README table of contents.
 - Fix README examples for `MovieTween` that failed because of missing durations.
-- Rework the example app into an interactive magazine that lets you explore the features of the package.
+- Rework the example app into an interactive magazine that lets you explore the features of the package. It is also available [on the web](https://felixblaschke.github.io/simple_animations/).
 - Rework all tests to be driven by use cases, based on the behavior promised by README and API documentation.
 
 ## 5.3.0

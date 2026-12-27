@@ -14,6 +14,11 @@
 - Simplified working with **AnimationController** instances
 - Debug animations
 
+**✨ [Open the interactive magazine](https://felixblaschke.github.io/simple_animations/)** and play with all features right in your browser:
+
+<a href="https://felixblaschke.github.io/simple_animations/"><img src="https://github.com/felixblaschke/simple_animations/raw/main/example/img/magazine_cover.png" width="49%" alt="Cover of the interactive magazine"></a>
+<a href="https://felixblaschke.github.io/simple_animations/"><img src="https://github.com/felixblaschke/simple_animations/raw/main/example/img/magazine_dj.png" width="49%" alt="Page about the CustomAnimationBuilder"></a>
+
 <!-- #toc -->
 ## Table of Contents
 
