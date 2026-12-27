@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 import '../../brand.dart';
+import '../../magazine/pad.dart';
 import '../../magazine/story_layout.dart';
 import 'control_demo.dart';
 
@@ -39,7 +40,7 @@ class _ControlStoryState extends State<ControlStory> {
             runSpacing: 8,
             children: [
               for (final control in Control.values)
-                _Pad(
+                Pad(
                   label: control.name,
                   isSelected: control == _control,
                   onTap: () => setState(() => _control = control),
@@ -66,51 +67,4 @@ extension on Control {
     Control.loop => 'Starts over again and again.',
     Control.mirror => 'Goes back and forth, forever.',
   };
-}
-
-/// A button that lights up when it is selected.
-class _Pad extends StatelessWidget {
-  const _Pad({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  static final _background = ColorTween(
-    begin: brandDark.withValues(alpha: 0.1),
-    end: brandDark,
-  );
-  static final _foreground = ColorTween(begin: brandDark, end: brandYellow);
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomAnimationBuilder<double>(
-      control: isSelected ? Control.play : Control.playReverse,
-      tween: Tween(begin: 0.0, end: 1.0),
-      duration: const Duration(milliseconds: 200),
-      builder: (context, value, child) => Material(
-        color: _background.transform(value),
-        borderRadius: BorderRadius.circular(10),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(10),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Text(
-              label,
-              style: TextStyle(
-                height: 1,
-                fontWeight: FontWeight.w700,
-                color: _foreground.transform(value),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }

@@ -64,7 +64,12 @@ flutter:
 
   # The magazine shows the source code of its own demos.
   assets:
+    - lib/stories/builders/builders_demo.dart
+    - lib/stories/curves/curves_demo.dart
     - lib/stories/control/control_demo.dart
+    - lib/stories/movie_tween/rocket_demo.dart
+    - lib/stories/animation_mixin/creature_demo.dart
+    - lib/stories/developer_tools/developer_tools_demo.dart
 
   # To add assets to your application, add an assets section, like this:
   # assets:

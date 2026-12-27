@@ -51,8 +51,7 @@ class Cover extends StatelessWidget {
                 const SizedBox(height: 12),
                 const Expanded(child: CoverArt()),
                 const SizedBox(height: 16),
-                for (final (i, story) in stories.indexed)
-                  _Teaser(story: story, page: i + 1),
+                const _Contents(),
                 const SizedBox(height: 8),
                 const _FlipHint(),
               ],
@@ -64,28 +63,65 @@ class Cover extends StatelessWidget {
   }
 }
 
-class _Teaser extends StatelessWidget {
-  const _Teaser({required this.story, required this.page});
-
-  final Story story;
-  final int page;
+/// Lists all stories in columns.
+class _Contents extends StatelessWidget {
+  const _Contents();
 
   @override
   Widget build(BuildContext context) {
+    final isTall = MediaQuery.sizeOf(context).height > 500;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth > 650 ? 3 : 2;
+        return Wrap(
+          children: [
+            for (final (i, story) in stories.indexed)
+              SizedBox(
+                width: constraints.maxWidth / columns,
+                child: _Teaser(
+                  story: story,
+                  page: i + 1,
+                  showsText: columns == 3 && isTall,
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _Teaser extends StatelessWidget {
+  const _Teaser({
+    required this.story,
+    required this.page,
+    required this.showsText,
+  });
+
+  final Story story;
+  final int page;
+  final bool showsText;
+
+  @override
+  Widget build(BuildContext context) {
+    // Dark stories would be invisible on the cover
+    final color = story.color == brandDark ? Colors.white : story.color;
+
     return InkWell(
       onTap: () => FlipPager.of(context).flipTo(page),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
-          spacing: 16,
+          spacing: 12,
           children: [
             Text(
               '$page',
               style: TextStyle(
-                fontSize: 44,
+                fontSize: 36,
                 height: 1,
                 fontWeight: FontWeight.w900,
-                color: story.color,
+                color: color,
               ),
             ),
             Expanded(
@@ -95,11 +131,11 @@ class _Teaser extends StatelessWidget {
                   Text(
                     story.title,
                     style: const TextStyle(
-                      fontSize: 20,
+                      fontSize: 16,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  Text(story.teaser),
+                  if (showsText) Text(story.teaser),
                 ],
               ),
             ),

@@ -24,22 +24,21 @@ class FlipPager extends StatefulWidget {
 }
 
 class FlipPagerState extends State<FlipPager> with AnimationMixin {
-  /// The current position in pages. 0.5 is halfway between page 0 and page 1.
-  late final AnimationController _position;
+  /// The two pages the [controller] flips between. It shows the lower page
+  /// at 0.0 and the upper page at 1.0.
+  var _lowerPage = 0;
+  var _upperPage = 1;
 
   /// While flipping, the pages are frozen into images that can be folded.
   final _snapshots = SnapshotController();
 
-  var _dragStartPage = 0;
+  bool get _isFlipping => controller.value != 0 && controller.value != 1;
 
-  bool get _isFlipping => _position.value != _position.value.roundToDouble();
-
-  int get _lastPage => widget.pages.length - 1;
+  int get _currentPage => controller.value < 0.5 ? _lowerPage : _upperPage;
 
   @override
   void initState() {
-    _position = createController(unbounded: true)
-      ..addListener(() => _snapshots.allowSnapshotting = _isFlipping);
+    controller.addListener(() => _snapshots.allowSnapshotting = _isFlipping);
     super.initState();
   }
 
@@ -50,43 +49,48 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
   }
 
   void flipTo(int page) {
-    _position.animateTo(
-      page.clamp(0, _lastPage).toDouble(),
+    if (!_openFold(page)) return;
+
+    controller.animateTo(
+      page == _upperPage ? 1 : 0,
       duration: const Duration(milliseconds: 750),
       curve: Curves.easeInOutCubic,
     );
   }
 
-  void _flipBy(int pages) {
-    if (!_isFlipping) flipTo(_position.value.round() + pages);
-  }
+  void _flipBy(int pages) => flipTo(_currentPage + pages);
 
-  void _onDragStart(DragStartDetails details) {
-    _position.stop();
-    _dragStartPage = _position.value.round();
+  /// Prepares to flip from the current page to [page].
+  bool _openFold(int page) {
+    final current = _currentPage;
+    if (_isFlipping || page == current) return false;
+    if (page < 0 || page >= widget.pages.length) return false;
+
+    _lowerPage = min(current, page);
+    _upperPage = max(current, page);
+    controller.value = current == _lowerPage ? 0 : 1;
+    return true;
   }
 
   void _onDragUpdate(DragUpdateDetails details) {
-    final height = context.size!.height;
-    // flip one page per drag at most
-    _position.value = (_position.value - details.delta.dy / (height * 0.7))
-        .clamp(
-          max(_dragStartPage - 1, 0).toDouble(),
-          min(_dragStartPage + 1, _lastPage).toDouble(),
-        );
+    final delta = -details.delta.dy / (context.size!.height * 0.7);
+    if (delta == 0) return;
+
+    if (_isFlipping || _openFold(_currentPage + delta.sign.toInt())) {
+      controller.value += delta;
+    }
   }
 
   void _onDragEnd(DragEndDetails details) {
     if (!_isFlipping) return;
 
-    final velocity = details.primaryVelocity ?? 0;
-    final target = switch (velocity) {
-      < -300 => _position.value.ceil(),
-      > 300 => _position.value.floor(),
-      _ => _position.value.round(),
+    final target = switch (details.primaryVelocity ?? 0) {
+      < -300 => 1.0,
+      > 300 => 0.0,
+      _ => controller.value.roundToDouble(),
     };
-    _position.animateTo(
-      target.toDouble(),
+    controller.animateTo(
+      target,
       duration: const Duration(milliseconds: 400),
       curve: Curves.easeOutCubic,
     );
@@ -103,12 +107,10 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
 
   @override
   Widget build(BuildContext context) {
-    final page = _position.value.floor();
-    final progress = _position.value - page;
-
+    final progress = controller.value;
     final sheets = [
-      _buildSheet(page, progress: progress, isNext: false),
-      if (_isFlipping) _buildSheet(page + 1, progress: progress, isNext: true),
+      if (progress < 1) _buildSheet(_lowerPage, isNext: false),
+      if (progress > 0) _buildSheet(_upperPage, isNext: true),
     ];
 
     return CallbackShortcuts(
@@ -121,7 +123,7 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
         child: Listener(
           onPointerSignal: _onPointerSignal,
           child: GestureDetector(
-            onVerticalDragStart: _onDragStart,
+            onVerticalDragStart: (_) => controller.stop(),
             onVerticalDragUpdate: _onDragUpdate,
             onVerticalDragEnd: _onDragEnd,
             child: ClipRect(
@@ -137,11 +139,7 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
     );
   }
 
-  Widget _buildSheet(
-    int index, {
-    required double progress,
-    required bool isNext,
-  }) {
+  Widget _buildSheet(int index, {required bool isNext}) {
     return TickerMode(
       key: ValueKey(index),
       // Animations wait until the page is completely visible
@@ -149,7 +147,7 @@ class FlipPagerState extends State<FlipPager> with AnimationMixin {
       child: SnapshotWidget(
         controller: _snapshots,
         mode: SnapshotMode.permissive,
-        painter: _FlipPainter(progress: progress, isNext: isNext),
+        painter: _FlipPainter(progress: controller.value, isNext: isNext),
         child: widget.pages[index],
       ),
     );

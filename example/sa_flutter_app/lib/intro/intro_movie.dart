@@ -5,14 +5,18 @@ import 'package:simple_animations/simple_animations.dart';
 
 import '../brand.dart';
 
+/// The words of the title.
+const introWords = ['simple', 'animations'];
+
 /// The screenplay of the intro: one [MovieTween] that keeps all effects in sync.
 ///
 ///  * charge: squares get sucked into a glowing core
 ///  * bang: the core explodes and the letters slam in, one after another
 ///  * badge: the subtitle drops and sends a wave through the letters
 class IntroMovie {
-  IntroMovie({required int letterCount}) {
+  IntroMovie() {
     final random = Random(7);
+    final letterCount = introWords.join().length;
 
     tween
       ..tween(clock, Tween(begin: 0.0, end: _end / 1000), duration: _ms(_end))

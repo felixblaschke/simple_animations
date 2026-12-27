@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 import '../brand.dart';
+import 'flip_pager.dart';
 import 'source_code.dart';
 
 /// Page layout for a story: a big [stage] next to the text and the [controls].
@@ -12,7 +13,7 @@ class StoryLayout extends StatefulWidget {
     required this.title,
     required this.text,
     required this.stage,
-    required this.controls,
+    this.controls,
     required this.sourceAsset,
     super.key,
   });
@@ -26,7 +27,7 @@ class StoryLayout extends StatefulWidget {
   final Widget stage;
 
   /// Lets the reader play with the [stage].
-  final Widget controls;
+  final Widget? controls;
 
   /// Dart file that contains the code of the [stage].
   final String sourceAsset;
@@ -42,28 +43,41 @@ class _StoryLayoutState extends State<StoryLayout> {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: widget.color,
-      child: DefaultTextStyle.merge(
-        style: const TextStyle(color: brandDark, fontSize: 16, height: 1.4),
-        child: LayoutBuilder(
-          builder: (context, constraints) => Stack(
-            fit: StackFit.expand,
-            children: [
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: constraints.maxWidth > constraints.maxHeight
-                      ? _buildWide()
-                      : _buildTall(constraints),
+    final foreground = widget.color.computeLuminance() < 0.1
+        ? Colors.white
+        : brandDark;
+
+    return Theme(
+      data: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: widget.color,
+          surface: widget.color,
+          onSurface: foreground,
+        ),
+      ),
+      child: Material(
+        color: widget.color,
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: foreground, fontSize: 16, height: 1.4),
+          child: LayoutBuilder(
+            builder: (context, constraints) => Stack(
+              fit: StackFit.expand,
+              children: [
+                SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: constraints.maxWidth > constraints.maxHeight
+                        ? _buildWide()
+                        : _buildTall(constraints),
+                  ),
                 ),
-              ),
-              _CodePanel(
-                isOpen: _showCode,
-                sourceAsset: widget.sourceAsset,
-                onClose: _toggleCode,
-              ),
-            ],
+                _CodePanel(
+                  isOpen: _showCode,
+                  sourceAsset: widget.sourceAsset,
+                  onClose: _toggleCode,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -102,30 +116,66 @@ class _StoryLayoutState extends State<StoryLayout> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(widget.topic, style: const TextStyle(fontWeight: FontWeight.w800)),
-        Text(
-          widget.title,
-          style: const TextStyle(
-            fontSize: 52,
-            height: 1.05,
-            fontWeight: FontWeight.w900,
-            letterSpacing: -1.5,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            widget.title,
+            style: const TextStyle(
+              fontSize: 52,
+              height: 1.05,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -1.5,
+            ),
           ),
         ),
         const SizedBox(height: 10),
         Text(widget.text),
-        const SizedBox(height: 16),
-        widget.controls,
+        if (widget.controls != null) ...[
+          const SizedBox(height: 16),
+          widget.controls!,
+        ],
         const SizedBox(height: 12),
-        TextButton.icon(
-          style: TextButton.styleFrom(
-            foregroundColor: brandDark,
-            padding: EdgeInsets.zero,
-          ),
-          icon: const Icon(Icons.code),
-          label: const Text('Show the code'),
-          onPressed: _toggleCode,
+        Wrap(
+          spacing: 20,
+          children: [
+            _LinkButton(
+              icon: Icons.code,
+              label: 'Show the code',
+              onPressed: _toggleCode,
+            ),
+            _LinkButton(
+              icon: Icons.menu_book,
+              label: 'All stories',
+              onPressed: () => FlipPager.of(context).flipTo(0),
+            ),
+          ],
         ),
       ],
+    );
+  }
+}
+
+class _LinkButton extends StatelessWidget {
+  const _LinkButton({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton.icon(
+      style: TextButton.styleFrom(
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+        padding: EdgeInsets.zero,
+      ),
+      icon: Icon(icon),
+      label: Text(label),
+      onPressed: onPressed,
     );
   }
 }
