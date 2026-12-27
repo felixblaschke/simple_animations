@@ -5,11 +5,13 @@ import 'package:simple_animations/simple_animations.dart';
 import '../util/widget_tester_extension.dart';
 
 void main() {
-  testWidgets('AnimationMixin - Unbounded Controller',
-      (WidgetTester tester) async {
+  testWidgets('AnimationMixin - Unbounded Controller', (
+    WidgetTester tester,
+  ) async {
     late AnimationController exposedController;
     var animation = MaterialApp(
-        home: TestWidget((controller) => exposedController = controller));
+      home: TestWidget((controller) => exposedController = controller),
+    );
 
     await tester.addAnimationWidget(animation);
     await tester.wait(const Duration(seconds: 1));

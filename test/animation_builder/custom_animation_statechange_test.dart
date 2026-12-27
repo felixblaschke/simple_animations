@@ -5,14 +5,16 @@ import 'package:simple_animations/simple_animations.dart';
 import './widget_tester_extension.dart';
 
 void main() {
-  testWidgets('CustomAnimationBuilder stateChange',
-      (WidgetTester tester) async {
+  testWidgets('CustomAnimationBuilder stateChange', (
+    WidgetTester tester,
+  ) async {
     var values = <int>[];
     late Function() changeValue;
     final animation = MaterialApp(
-        home: TestWidget((cv) {
-      changeValue = cv;
-    }, values.add));
+      home: TestWidget((cv) {
+        changeValue = cv;
+      }, values.add),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -574,5 +576,5 @@ const expectedValues = [
   0,
   0,
   0,
-  0
+  0,
 ];

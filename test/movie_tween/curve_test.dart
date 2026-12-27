@@ -7,9 +7,10 @@ void main() {
     var movie = MovieTween();
     movie
         .scene(
-            begin: const Duration(seconds: 0),
-            duration: const Duration(seconds: 1),
-            curve: Curves.easeOut)
+          begin: const Duration(seconds: 0),
+          duration: const Duration(seconds: 1),
+          curve: Curves.easeOut,
+        )
         .tween('width', Tween(begin: 100.0, end: 200.0));
 
     expect(movie.duration, const Duration(seconds: 1));
@@ -22,9 +23,10 @@ void main() {
     var movie = MovieTween();
     movie
         .scene(
-            begin: const Duration(seconds: 0),
-            duration: const Duration(seconds: 1),
-            curve: Curves.easeOut)
+          begin: const Duration(seconds: 0),
+          duration: const Duration(seconds: 1),
+          curve: Curves.easeOut,
+        )
         .tween('width', Tween(begin: 100.0, end: 200.0), curve: Curves.linear)
         .tween('height', Tween(begin: 100.0, end: 200.0));
 
@@ -46,9 +48,10 @@ void main() {
     var movie = MovieTween();
     movie
         .scene(
-            begin: const Duration(seconds: 0),
-            duration: const Duration(seconds: 1),
-            curve: Curves.easeOut)
+          begin: const Duration(seconds: 0),
+          duration: const Duration(seconds: 1),
+          curve: Curves.easeOut,
+        )
         .tween('width', Tween(begin: 100.0, end: 200.0));
 
     expect(movie.duration, const Duration(seconds: 1));

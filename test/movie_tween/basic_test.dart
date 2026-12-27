@@ -14,8 +14,9 @@ void main() {
     var movie = MovieTween();
     movie
         .scene(
-            begin: const Duration(seconds: 0),
-            duration: const Duration(seconds: 1))
+          begin: const Duration(seconds: 0),
+          duration: const Duration(seconds: 1),
+        )
         .tween('width', Tween(begin: 100.0, end: 200.0));
 
     expect(movie.duration, const Duration(seconds: 1));
@@ -28,8 +29,9 @@ void main() {
     var movie = MovieTween();
     movie
         .scene(
-            begin: const Duration(seconds: 1),
-            duration: const Duration(seconds: 1))
+          begin: const Duration(seconds: 1),
+          duration: const Duration(seconds: 1),
+        )
         .tween('width', Tween(begin: 100.0, end: 200.0));
 
     expect(movie.duration, const Duration(seconds: 2));
@@ -44,8 +46,9 @@ void main() {
     var movie = MovieTween();
     movie
         .scene(
-            begin: const Duration(seconds: 1),
-            duration: const Duration(seconds: 1))
+          begin: const Duration(seconds: 1),
+          duration: const Duration(seconds: 1),
+        )
         .tween('width', Tween(begin: 100.0, end: 200.0))
         .thenFor(duration: const Duration(seconds: 1));
 
@@ -60,16 +63,22 @@ void main() {
     var movie = MovieTween();
     movie
         .scene(
-            begin: const Duration(seconds: 1), end: const Duration(seconds: 2))
+          begin: const Duration(seconds: 1),
+          end: const Duration(seconds: 2),
+        )
         .tween('width', Tween(begin: 100.0, end: 200.0));
 
     movie
         .scene(
-            begin: const Duration(seconds: 3), end: const Duration(seconds: 4))
+          begin: const Duration(seconds: 3),
+          end: const Duration(seconds: 4),
+        )
         .tween('width', Tween(begin: 300.0, end: 400.0));
 
     movie.scene(
-        end: const Duration(seconds: 5), duration: const Duration(seconds: 0));
+      end: const Duration(seconds: 5),
+      duration: const Duration(seconds: 0),
+    );
 
     expect(movie.duration, const Duration(seconds: 5));
     expect(movie.transform(0.0 / 5.0).get<double>('width'), 100.0);
@@ -89,17 +98,22 @@ void main() {
     var movie = MovieTween();
     var first = movie
         .scene(
-            begin: const Duration(seconds: 1), end: const Duration(seconds: 2))
+          begin: const Duration(seconds: 1),
+          end: const Duration(seconds: 2),
+        )
         .tween('width', Tween(begin: 100.0, end: 200.0));
 
     first
         .thenFor(
-            delay: const Duration(seconds: 1),
-            duration: const Duration(seconds: 1))
+          delay: const Duration(seconds: 1),
+          duration: const Duration(seconds: 1),
+        )
         .tween('width', Tween(begin: 300.0, end: 400.0));
 
     movie.scene(
-        end: const Duration(seconds: 5), duration: const Duration(seconds: 0));
+      end: const Duration(seconds: 5),
+      duration: const Duration(seconds: 0),
+    );
 
     expect(movie.duration, const Duration(seconds: 5));
     expect(movie.transform(0.0 / 5.0).get<double>('width'), 100.0);

@@ -8,14 +8,15 @@ void main() {
   testWidgets('CustomAnimationBuilder case1', (WidgetTester tester) async {
     var values = <int>[];
     final animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      builder: (context, value, child) {
-        values.add(value);
-        return Container();
-      },
-    ));
+      home: CustomAnimationBuilder<int>(
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        builder: (context, value, child) {
+          values.add(value);
+          return Container();
+        },
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -26,20 +27,22 @@ void main() {
     expect(values, expectedValues1);
   });
 
-  testWidgets('CustomAnimationBuilder play from start',
-      (WidgetTester tester) async {
+  testWidgets('CustomAnimationBuilder play from start', (
+    WidgetTester tester,
+  ) async {
     var values = <int>[];
     final animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      control: Control.playFromStart,
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      startPosition: 0.5,
-      builder: (context, value, child) {
-        values.add(value);
-        return Container();
-      },
-    ));
+      home: CustomAnimationBuilder<int>(
+        control: Control.playFromStart,
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        startPosition: 0.5,
+        builder: (context, value, child) {
+          values.add(value);
+          return Container();
+        },
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -50,20 +53,22 @@ void main() {
     expect(values, expectedValues2);
   });
 
-  testWidgets('CustomAnimationBuilder play reverse from end',
-      (WidgetTester tester) async {
+  testWidgets('CustomAnimationBuilder play reverse from end', (
+    WidgetTester tester,
+  ) async {
     var values = <int>[];
     final animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      control: Control.playReverseFromEnd,
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      startPosition: 0.5,
-      builder: (context, value, child) {
-        values.add(value);
-        return Container();
-      },
-    ));
+      home: CustomAnimationBuilder<int>(
+        control: Control.playReverseFromEnd,
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        startPosition: 0.5,
+        builder: (context, value, child) {
+          values.add(value);
+          return Container();
+        },
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -76,13 +81,14 @@ void main() {
 
   testWidgets('CustomAnimationBuilder child test', (WidgetTester tester) async {
     var animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      builder: (context, value, child) =>
-          Row(children: [Text('$value'), child!]),
-      child: const Text('static child'),
-    ));
+      home: CustomAnimationBuilder<int>(
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        builder: (context, value, child) =>
+            Row(children: [Text('$value'), child!]),
+        child: const Text('static child'),
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -109,12 +115,13 @@ void main() {
 
   testWidgets('CustomAnimationBuilder delay', (WidgetTester tester) async {
     var animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      delay: const Duration(days: 10),
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      builder: (context, value, child) => Text('$value'),
-    ));
+      home: CustomAnimationBuilder<int>(
+        delay: const Duration(days: 10),
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        builder: (context, value, child) => Text('$value'),
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -136,12 +143,13 @@ void main() {
 
   testWidgets('CustomAnimationBuilder reverse', (WidgetTester tester) async {
     var animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      control: Control.playReverse,
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      builder: (context, value, child) => Text('$value'),
-    ));
+      home: CustomAnimationBuilder<int>(
+        control: Control.playReverse,
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        builder: (context, value, child) => Text('$value'),
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -153,16 +161,18 @@ void main() {
     expect(find.text('0'), findsOneWidget); // same result
   });
 
-  testWidgets('CustomAnimationBuilder startPosition end & reverse',
-      (WidgetTester tester) async {
+  testWidgets('CustomAnimationBuilder startPosition end & reverse', (
+    WidgetTester tester,
+  ) async {
     var animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      control: Control.playReverse,
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      startPosition: 1.0,
-      builder: (context, value, child) => Text('$value'),
-    ));
+      home: CustomAnimationBuilder<int>(
+        control: Control.playReverse,
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        startPosition: 1.0,
+        builder: (context, value, child) => Text('$value'),
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -182,18 +192,20 @@ void main() {
     expect(find.text('0'), findsOneWidget);
   });
 
-  testWidgets('CustomAnimationBuilder startPosition middle & stopped',
-      (WidgetTester tester) async {
+  testWidgets('CustomAnimationBuilder startPosition middle & stopped', (
+    WidgetTester tester,
+  ) async {
     var animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      control: Control.stop,
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      startPosition: 0.5,
-      builder: (context, value, child) {
-        return Text('$value');
-      },
-    ));
+      home: CustomAnimationBuilder<int>(
+        control: Control.stop,
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        startPosition: 0.5,
+        builder: (context, value, child) {
+          return Text('$value');
+        },
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -204,24 +216,26 @@ void main() {
     expect(find.text('50'), findsOneWidget);
   });
 
-  testWidgets('CustomAnimationBuilder statusListener',
-      (WidgetTester tester) async {
+  testWidgets('CustomAnimationBuilder statusListener', (
+    WidgetTester tester,
+  ) async {
     var values = <String>[];
     var animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      control: Control.play,
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      animationStatusListener: (status) => values.add(status.toString()),
-      builder: (context, value, child) => Text('$value'),
-    ));
+      home: CustomAnimationBuilder<int>(
+        control: Control.play,
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        animationStatusListener: (status) => values.add(status.toString()),
+        builder: (context, value, child) => Text('$value'),
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
     await tester.wait(const Duration(days: 200));
 
     expect(values, [
       AnimationStatus.forward.toString(),
-      AnimationStatus.completed.toString()
+      AnimationStatus.completed.toString(),
     ]);
   });
 }
@@ -427,7 +441,7 @@ const expectedValues1 = [
   98,
   99,
   99,
-  100
+  100,
 ];
 
 const expectedValues2 = [
@@ -631,7 +645,7 @@ const expectedValues2 = [
   98,
   99,
   99,
-  100
+  100,
 ];
 
 const expectedValues3 = [
@@ -835,5 +849,5 @@ const expectedValues3 = [
   2,
   1,
   1,
-  0
+  0,
 ];

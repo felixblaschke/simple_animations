@@ -3,8 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 void main() {
-  testWidgets('AnimationMixin - respects TickerMode enabled changes',
-      (WidgetTester tester) async {
+  testWidgets('AnimationMixin - respects TickerMode enabled changes', (
+    WidgetTester tester,
+  ) async {
     late AnimationController controller;
 
     Widget animation({required bool enabled}) {
@@ -48,9 +49,7 @@ class TestWidget extends StatefulWidget {
 class _TestWidgetState extends State<TestWidget> with AnimationMixin {
   @override
   void initState() {
-    widget.exposeController(
-      controller..forward(from: 0.0),
-    );
+    widget.exposeController(controller..forward(from: 0.0));
     super.initState();
   }
 

@@ -5,8 +5,9 @@ import 'package:simple_animations/simple_animations.dart';
 import '../util/widget_tester_extension.dart';
 
 void main() {
-  testWidgets('AnimationMixin - Explicit Controller',
-      (WidgetTester tester) async {
+  testWidgets('AnimationMixin - Explicit Controller', (
+    WidgetTester tester,
+  ) async {
     var values = <int>[];
     var animation = MaterialApp(home: TestWidget(values.add));
 
@@ -34,8 +35,10 @@ class _TestWidgetState extends State<TestWidget> with AnimationMixin {
 
   @override
   void initState() {
-    a = IntTween(begin: 1000, end: 1100)
-        .animate(createController()..play(duration: const Duration(days: 100)));
+    a = IntTween(
+      begin: 1000,
+      end: 1100,
+    ).animate(createController()..play(duration: const Duration(days: 100)));
     super.initState();
   }
 
@@ -247,5 +250,5 @@ const expectedValues = [
   1098,
   1099,
   1099,
-  1100
+  1100,
 ];

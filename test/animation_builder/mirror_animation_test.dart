@@ -8,15 +8,16 @@ void main() {
   testWidgets('MirrorAnimationBuilder case1', (WidgetTester tester) async {
     var values = <int>[];
     final animation = MaterialApp(
-        home: MirrorAnimationBuilder<int>(
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      curve: Curves.easeInOut,
-      builder: (context, value, child) {
-        values.add(value);
-        return Container();
-      },
-    ));
+      home: MirrorAnimationBuilder<int>(
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        curve: Curves.easeInOut,
+        builder: (context, value, child) {
+          values.add(value);
+          return Container();
+        },
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -2030,5 +2031,5 @@ const expectedValues1 = [
   0,
   0,
   0,
-  0
+  0,
 ];

@@ -7,7 +7,9 @@ void main() {
     var movie = MovieTween();
     movie
         .scene(
-            begin: const Duration(seconds: 2), end: const Duration(seconds: 4))
+          begin: const Duration(seconds: 2),
+          end: const Duration(seconds: 4),
+        )
         .tween(
           'width',
           Tween(begin: 100.0, end: 200.0),

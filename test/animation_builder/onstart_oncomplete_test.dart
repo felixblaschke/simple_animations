@@ -8,14 +8,15 @@ void main() {
   testWidgets('CustomAnimationBuilder forward', (WidgetTester tester) async {
     var playing = false;
     final animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      control: Control.play,
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      builder: (context, value, child) => Container(),
-      onStarted: () => playing = true,
-      onCompleted: () => playing = false,
-    ));
+      home: CustomAnimationBuilder<int>(
+        control: Control.play,
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        builder: (context, value, child) => Container(),
+        onStarted: () => playing = true,
+        onCompleted: () => playing = false,
+      ),
+    );
 
     expect(playing, false);
 
@@ -30,15 +31,16 @@ void main() {
   testWidgets('CustomAnimationBuilder backwards', (WidgetTester tester) async {
     var playing = false;
     final animation = MaterialApp(
-        home: CustomAnimationBuilder<int>(
-      control: Control.playReverse,
-      startPosition: 1.0,
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      builder: (context, value, child) => Container(),
-      onStarted: () => playing = true,
-      onCompleted: () => playing = false,
-    ));
+      home: CustomAnimationBuilder<int>(
+        control: Control.playReverse,
+        startPosition: 1.0,
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        builder: (context, value, child) => Container(),
+        onStarted: () => playing = true,
+        onCompleted: () => playing = false,
+      ),
+    );
 
     expect(playing, false);
 
@@ -53,13 +55,14 @@ void main() {
   testWidgets('PlayAnimationBuilder forward', (WidgetTester tester) async {
     var playing = false;
     final animation = MaterialApp(
-        home: PlayAnimationBuilder<int>(
-      duration: const Duration(days: 100),
-      tween: IntTween(begin: 0, end: 100),
-      builder: (context, value, child) => Container(),
-      onStarted: () => playing = true,
-      onCompleted: () => playing = false,
-    ));
+      home: PlayAnimationBuilder<int>(
+        duration: const Duration(days: 100),
+        tween: IntTween(begin: 0, end: 100),
+        builder: (context, value, child) => Container(),
+        onStarted: () => playing = true,
+        onCompleted: () => playing = false,
+      ),
+    );
 
     expect(playing, false);
 

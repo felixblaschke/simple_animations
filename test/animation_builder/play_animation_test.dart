@@ -8,16 +8,17 @@ void main() {
   testWidgets('PlayAnimationBuilder case1', (WidgetTester tester) async {
     var values = <int>[];
     final animation = MaterialApp(
-        home: PlayAnimationBuilder<int>(
-      duration: const Duration(days: 100),
-      delay: const Duration(days: 3),
-      tween: IntTween(begin: 0, end: 100),
-      curve: Curves.easeInOut,
-      builder: (context, value, child) {
-        values.add(value);
-        return Container();
-      },
-    ));
+      home: PlayAnimationBuilder<int>(
+        duration: const Duration(days: 100),
+        delay: const Duration(days: 3),
+        tween: IntTween(begin: 0, end: 100),
+        curve: Curves.easeInOut,
+        builder: (context, value, child) {
+          values.add(value);
+          return Container();
+        },
+      ),
+    );
 
     await tester.addAnimationWidget(animation);
 
@@ -231,5 +232,5 @@ const expectedValues1 = [
   100,
   100,
   100,
-  100
+  100,
 ];
