@@ -16,17 +16,20 @@ void main() {
     statuses.clear();
   });
 
-  Widget animation(Control control, {double startPosition = 0.0}) =>
-      CustomAnimationBuilder<double>(
-        control: control,
-        startPosition: startPosition,
-        tween: Tween(begin: 0.0, end: 1.0),
-        duration: oneSecond,
-        onStarted: () => events.add('started'),
-        onCompleted: () => events.add('completed'),
-        animationStatusListener: statuses.add,
-        builder: showValue,
-      );
+  Widget animation(
+    Control control, {
+    double startPosition = 0.0,
+    Duration duration = oneSecond,
+  }) => CustomAnimationBuilder<double>(
+    control: control,
+    startPosition: startPosition,
+    tween: Tween(begin: 0.0, end: 1.0),
+    duration: duration,
+    onStarted: () => events.add('started'),
+    onCompleted: () => events.add('completed'),
+    animationStatusListener: statuses.add,
+    builder: showValue,
+  );
 
   group('Control', () {
     testWidgets('stop pauses and play continues from there', (tester) async {
@@ -97,6 +100,39 @@ void main() {
 
       await tester.pump(oneSecond * 9);
       expect(shownValue(tester), isAbout(0.2));
+    });
+
+    testWidgets('mirror keeps its direction when the duration changes', (
+      tester,
+    ) async {
+      await tester.pumpWidget(animation(Control.mirror));
+      await tester.pump(ms(1400));
+      expect(shownValue(tester), isAbout(0.6));
+
+      // It is on the way back and continues to do so, but slower.
+      await tester.pumpWidget(
+        animation(Control.mirror, duration: oneSecond * 10),
+      );
+      await tester.pump(oneSecond);
+      expect(shownValue(tester), isAbout(0.5));
+
+      // The way back ends with the first frame after its duration.
+      await tester.pump(oneSecond * 5);
+      await tester.pump(ms(1));
+      await tester.pump(oneSecond * 3);
+      expect(shownValue(tester), isAbout(0.3));
+
+      await tester.pump(oneSecond * 9);
+      expect(shownValue(tester), isAbout(0.8));
+
+      // Turning around is not reported as the end of the animation.
+      expect(events, ['started']);
+      expect(statuses, [
+        AnimationStatus.forward,
+        AnimationStatus.reverse,
+        AnimationStatus.forward,
+        AnimationStatus.reverse,
+      ]);
     });
 
     testWidgets('mirror can be paused and resumed', (tester) async {

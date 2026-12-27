@@ -62,6 +62,11 @@ void main() {
       expect(height.from(value), isAbout(150));
     });
 
+    test('and read them from a manually created movie', () {
+      final width = MovieTweenProperty<double>();
+      expect(width.from(Movie(map: {width: 42.0})), 42.0);
+    });
+
     test('and fail for a property that was never tweened', () {
       final movie = MovieTween()..tween('x', toHundred, duration: oneSecond);
       expect(() => movie.transform(0.5).get<double>('y'), throwsAssertionError);

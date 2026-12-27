@@ -1,3 +1,5 @@
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
@@ -58,6 +60,8 @@ void main() {
   }) => MaterialApp(
     home: AnimationDeveloperTools(position: position, child: child),
   );
+
+  final waiting = find.text('Waiting for widget to enable Developer Mode...');
 
   /// The developer tools take over shortly after the animation was created.
   Future<void> open(WidgetTester tester, Widget app) async {
@@ -177,6 +181,164 @@ void main() {
     expect(values[1] - values[0], isAbout(0.01));
   });
 
+  testWidgets('accept the interval in any order and switch it off', (
+    tester,
+  ) async {
+    await open(tester, app(playAnimation()));
+    await tapButton(tester, Icons.play_arrow);
+    await scrubTo(tester, 0.6);
+    await tapButton(tester, Icons.keyboard_tab);
+    await scrubTo(tester, 0.4);
+    await tapButton(tester, Icons.keyboard_tab, 1);
+    await tapButton(tester, Icons.play_arrow);
+
+    Future<List<double>> watch() async {
+      final values = <double>[];
+      for (var i = 0; i < 110; i++) {
+        await tester.pump(ms(100));
+        values.add(shownValue(tester));
+      }
+      return values;
+    }
+
+    expect(await watch(), everyElement(inInclusiveRange(0.39, 0.61)));
+
+    await tapButton(tester, Icons.keyboard_tab);
+    await tapButton(tester, Icons.keyboard_tab, 1);
+    final values = await watch();
+    expect(values, contains(lessThan(0.05)));
+    expect(values, contains(greaterThan(0.95)));
+  });
+
+  testWidgets('switch off an interval without a length', (tester) async {
+    await open(tester, app(playAnimation()));
+    await tapButton(tester, Icons.play_arrow);
+    await scrubTo(tester, 0.5);
+    await tapButton(tester, Icons.keyboard_tab);
+    await tapButton(tester, Icons.keyboard_tab, 1);
+    await tapButton(tester, Icons.play_arrow);
+
+    await tester.pump(oneSecond * 4);
+    expect(shownValue(tester), closeTo(0.9, 0.01));
+    await tester.pump(oneSecond * 2);
+    expect(shownValue(tester), closeTo(0.1, 0.01));
+  });
+
+  testWidgets('keep the speed when the developer mode is enabled again', (
+    tester,
+  ) async {
+    late AnimationController controller;
+    late AnimationMixin<MixinWidget> state;
+    await open(
+      tester,
+      app(
+        MixinWidget(
+          init: (mixin) {
+            state = mixin;
+            controller = state.controller..duration = defaultDuration;
+            state.enableDeveloperMode(controller);
+          },
+          value: () => controller.value,
+        ),
+      ),
+    );
+    await tapButton(tester, Icons.fast_rewind);
+
+    for (var i = 0; i < 3; i++) {
+      state.enableDeveloperMode(controller);
+      await tester.pump(ms(100));
+    }
+    final value = shownValue(tester);
+    await tester.pump(oneSecond);
+    expect(find.text('1/2x'), findsOneWidget);
+    expect(shownValue(tester) - value, isAbout(0.05));
+  });
+
+  testWidgets('wait for an animation', (tester) async {
+    await open(tester, app(const SizedBox()));
+    expect(waiting, findsOneWidget);
+    expect(find.byType(Slider), findsNothing);
+  });
+
+  testWidgets('release a removed animation and connect to the next one', (
+    tester,
+  ) async {
+    for (final animation in animations.values) {
+      await open(tester, app(animation()));
+      expect(find.byType(Slider), findsOneWidget);
+
+      await tester.pumpWidget(app(const SizedBox()));
+      await tester.pump();
+      expect(waiting, findsOneWidget);
+      expect(find.byType(Slider), findsNothing);
+    }
+  });
+
+  testWidgets('connect to an animation that replaces another one', (
+    tester,
+  ) async {
+    await open(tester, app(playAnimation()));
+    await tester.pump(oneSecond * 5);
+
+    await open(
+      tester,
+      app(KeyedSubtree(key: UniqueKey(), child: playAnimation())),
+    );
+    expect(waiting, findsNothing);
+    await tester.pump(oneSecond);
+    expect(shownValue(tester), isAbout(0.1));
+
+    await tapButton(tester, Icons.play_arrow);
+    await tester.pump(oneSecond);
+    expect(shownValue(tester), isAbout(0.1));
+  });
+
+  testWidgets('can be removed right after creation', (tester) async {
+    await tester.pumpWidget(app(playAnimation()));
+    await tester.pump(ms(50));
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(ms(100));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('fit into narrow spaces', (tester) async {
+    await open(
+      tester,
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 250,
+            child: AnimationDeveloperTools(child: playAnimation()),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+
+    final tools = tester.getRect(find.byType(AnimationDeveloperTools));
+    final firstButton = tester.getRect(find.byIcon(Icons.play_arrow));
+    final lastButton = tester.getRect(find.byIcon(Icons.keyboard_tab).last);
+    expect(firstButton.left, greaterThanOrEqualTo(tools.left));
+    expect(lastButton.right, lessThanOrEqualTo(tools.right));
+
+    await tapButton(tester, Icons.fast_rewind);
+    expect(find.text('1/2x'), findsOneWidget);
+  });
+
+  testWidgets('work in apps that do not use material_ui', (tester) async {
+    await open(
+      tester,
+      legacy.MaterialApp(
+        home: legacy.Scaffold(
+          body: AnimationDeveloperTools(child: playAnimation()),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.byType(Slider), findsOneWidget);
+  });
+
   testWidgets('can be placed at the top, the bottom or hidden', (tester) async {
     await open(tester, app(playAnimation()));
     final center = tester.getCenter(find.byType(AnimationDeveloperTools)).dy;
@@ -193,6 +355,7 @@ void main() {
       app(playAnimation(), position: AnimationDeveloperToolsPosition.hidden),
     );
     expect(find.byType(Slider), findsNothing);
+    expect(waiting, findsNothing);
     expect(find.byType(AnimatedValue), findsOneWidget);
   });
 
@@ -200,10 +363,7 @@ void main() {
     await open(tester, app(AnimationDeveloperTools(child: playAnimation())));
 
     expect(find.byType(Slider), findsOneWidget);
-    expect(
-      find.text('Waiting for widget to enable Developer Mode...'),
-      findsOneWidget,
-    );
+    expect(waiting, findsOneWidget);
   });
 
   testWidgets('are required for the developer mode', (tester) async {

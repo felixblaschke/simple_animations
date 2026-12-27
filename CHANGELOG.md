@@ -15,6 +15,7 @@
 - Fix ambiguous links in the README table of contents.
 - Fix README examples for `MovieTween` that failed because of missing durations.
 - Rework the example app into an interactive magazine that lets you explore the features of the package.
+- Rework all tests to be driven by use cases, based on the behavior promised by README and API documentation.
 
 ## 5.3.0
 

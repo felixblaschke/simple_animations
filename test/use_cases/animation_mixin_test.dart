@@ -112,6 +112,27 @@ void main() {
       expect(shownValue(tester), 0.0);
     });
 
+    testWidgets('pauses when it is moved to a place with disabled tickers', (
+      tester,
+    ) async {
+      late AnimationController controller;
+      final animation = MixinWidget(
+        key: GlobalKey(),
+        init: (state) => controller = state.controller..play(),
+        value: () => controller.value,
+      );
+      await tester.pumpWidget(animation);
+      await tester.pump(ms(200));
+
+      await tester.pumpWidget(TickerMode(enabled: false, child: animation));
+      await tester.pump(ms(300));
+      expect(shownValue(tester), isAbout(0.2));
+
+      await tester.pumpWidget(animation);
+      await tester.pump(ms(100));
+      expect(shownValue(tester), greaterThan(0.2));
+    });
+
     testWidgets('pauses while tickers are disabled', (tester) async {
       late AnimationController controller;
       final animation = MixinWidget(
