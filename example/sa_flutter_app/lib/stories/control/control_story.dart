@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 import '../../brand.dart';
+import '../../magazine/appear.dart';
 import '../../magazine/pad.dart';
 import '../../magazine/story_layout.dart';
 import 'control_demo.dart';
@@ -45,7 +46,13 @@ class _ControlStoryState extends State<ControlStory> {
                 ),
             ],
           ),
-          Text(_control.explanation, style: const TextStyle(fontWeight: .w600)),
+          Appear(
+            key: ValueKey(_control),
+            child: Text(
+              _control.explanation,
+              style: const TextStyle(fontWeight: .w600),
+            ),
+          ),
         ],
       ),
     );

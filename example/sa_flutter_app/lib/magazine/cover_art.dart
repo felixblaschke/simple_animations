@@ -17,6 +17,12 @@ class _CoverArtState extends State<CoverArt> with AnimationMixin {
 
   var _rippleCenter = Offset.zero;
 
+  /// The ripple gets weaker while it spreads out.
+  static final _rippleMovie = MovieTween()
+    ..scene(duration: const Duration(milliseconds: 1400))
+        .tween('radius', Tween(begin: 0.0, end: 1.2), curve: Curves.easeOut)
+        .tween('strength', Tween(begin: 1.0, end: 0.0));
+
   @override
   void initState() {
     _wave = createController()..loop(duration: const Duration(seconds: 6));
@@ -28,18 +34,21 @@ class _CoverArtState extends State<CoverArt> with AnimationMixin {
     _rippleCenter = details.localPosition;
     _ripple
       ..reset()
-      ..play(duration: const Duration(milliseconds: 1400));
+      ..play(duration: _rippleMovie.duration);
   }
 
   @override
   Widget build(BuildContext context) {
+    final ripple = _rippleMovie.transform(_ripple.value);
+
     return GestureDetector(
       behavior: .opaque,
       onTapUp: _startRipple,
       child: CustomPaint(
         painter: _SquaresPainter(
           wave: _wave.value,
-          ripple: _ripple.value,
+          rippleRadius: ripple.get('radius'),
+          rippleStrength: ripple.get('strength'),
           rippleCenter: _rippleCenter,
         ),
       ),
@@ -49,7 +58,8 @@ class _CoverArtState extends State<CoverArt> with AnimationMixin {
 
 class _SquaresPainter({
   required final double wave,
-  required final double ripple,
+  required final double rippleRadius,
+  required final double rippleStrength,
   required final Offset rippleCenter,
 }) extends CustomPainter {
   @override
@@ -90,11 +100,11 @@ class _SquaresPainter({
 
   /// Returns 1.0 if the ripple is exactly at [point] and 0.0 if it is far away.
   double _rippleBoost(Offset point, {required double reach}) {
-    if (ripple == 0 || ripple == 1) return 0;
+    if (rippleRadius == 0 || rippleStrength == 0) return 0;
 
-    final radius = Curves.easeOut.transform(ripple) * reach * 1.2;
+    final radius = rippleRadius * reach;
     final distance = ((point - rippleCenter).distance - radius).abs();
-    return max(0, 1 - distance / 90) * (1 - ripple);
+    return max(0, 1 - distance / 90) * rippleStrength;
   }
 
   @override

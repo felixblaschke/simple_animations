@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 import '../brand.dart';
+import 'appear.dart';
 
 /// Lets the reader turn the pages with a click: to the previous page, to the
 /// next page or to any other one.
@@ -83,7 +84,7 @@ class const PageBar({
       onTap: () => onOpenPage(currentPage - 1),
       children: [
         const Icon(Icons.keyboard_arrow_left),
-        if (showsTitle) Text(title),
+        if (showsTitle) Appear(key: ValueKey(title), child: Text(title)),
       ],
     );
   }
@@ -97,7 +98,7 @@ class const PageBar({
       tooltip: 'Next page: $title',
       onTap: () => onOpenPage(currentPage + 1),
       children: [
-        if (showsTitle) Text(title),
+        if (showsTitle) Appear(key: ValueKey(title), child: Text(title)),
         // Nudges the reader to leave the cover
         currentPage == 0 ? const _Nudge(child: icon) : icon,
       ],

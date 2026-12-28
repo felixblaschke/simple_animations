@@ -1,15 +1,22 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../brand.dart';
 
+/// The current state of a shockwave.
+typedef Shockwave = ({double radius, double opacity});
+
+/// The current state of squares that fly apart.
+typedef Burst = ({double time, double travel, double turn, double opacity});
+
 /// Paints everything of the intro that is not text.
 class IntroEffectsPainter({
-  /// Progress values between 0.0 and 1.0.
+  /// Progress between 0.0 and 1.0.
   required final double charge,
-  required final double shockwave,
-  required final double explosion,
+  required final List<Shockwave> shockwaves,
+  required final Burst explosion,
 }) extends CustomPainter {
   static final _chargeSquares = _createSquares(count: 90, seed: 1);
   static final _explosionSquares = _createSquares(count: 130, seed: 2);
@@ -68,27 +75,26 @@ class IntroEffectsPainter({
   }
 
   void _paintShockwaves(Canvas canvas, Offset center, double reach) {
-    for (var i = 0; i < 3; i++) {
-      final t = ((shockwave - i * 0.12) / (1 - i * 0.12)).clamp(0.0, 1.0);
-      if (t == 0 || t == 1) continue;
+    for (final (i, shockwave) in shockwaves.indexed) {
+      final (:radius, :opacity) = shockwave;
+      if (radius == 0 || opacity == 0) continue;
 
       canvas.drawCircle(
         center,
-        Curves.easeOutCubic.transform(t) * reach,
+        radius * reach,
         Paint()
           ..style = .stroke
-          ..strokeWidth = 60 * (1 - t) * (1 - t)
+          ..strokeWidth = 60 * opacity * opacity
           ..color = brandColors[(i * 2 + 4) % brandColors.length].withValues(
-            alpha: 1 - t,
+            alpha: opacity,
           ),
       );
     }
   }
 
   void _paintExplosion(Canvas canvas, Offset center, double reach) {
-    if (explosion == 1) return;
+    if (explosion.opacity == 0) return;
 
-    final travel = Curves.easeOutExpo.transform(explosion);
     for (final square in _explosionSquares) {
       _paintSquare(
         canvas,
@@ -97,10 +103,10 @@ class IntroEffectsPainter({
             center +
             .fromDirection(
               square.angle,
-              travel * reach * (0.15 + square.random),
+              explosion.travel * reach * (0.15 + square.random),
             ) +
-            Offset(0, explosion * explosion * 220),
-        progress: explosion,
+            Offset(0, explosion.time * explosion.time * 220),
+        burst: explosion,
       );
     }
   }
@@ -108,34 +114,33 @@ class IntroEffectsPainter({
   @override
   bool shouldRepaint(IntroEffectsPainter oldDelegate) =>
       charge != oldDelegate.charge ||
-      shockwave != oldDelegate.shockwave ||
+      !listEquals(shockwaves, oldDelegate.shockwaves) ||
       explosion != oldDelegate.explosion;
 }
 
 /// Paints squares that shoot up from the center and fall down again.
-class ConfettiPainter({required final double progress}) extends CustomPainter {
+class ConfettiPainter(final Burst burst) extends CustomPainter {
   static final _squares = _createSquares(count: 60, seed: 3);
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (progress == 0 || progress == 1) return;
+    final time = burst.time;
+    if (time == 0 || time == 1) return;
 
     for (final square in _squares) {
       final speed = 160 + 420 * square.random;
       final position =
           size.center(.zero) +
           Offset(
-            cos(square.angle) * speed * Curves.easeOut.transform(progress),
-            -sin(square.angle).abs() * speed * progress * 1.6 +
-                620 * progress * progress,
+            cos(square.angle) * speed * burst.travel,
+            -sin(square.angle).abs() * speed * time * 1.6 + 620 * time * time,
           );
-      _paintSquare(canvas, square, position: position, progress: progress);
+      _paintSquare(canvas, square, position: position, burst: burst);
     }
   }
 
   @override
-  bool shouldRepaint(ConfettiPainter oldDelegate) =>
-      progress != oldDelegate.progress;
+  bool shouldRepaint(ConfettiPainter oldDelegate) => burst != oldDelegate.burst;
 }
 
 typedef _Square = ({
@@ -164,19 +169,18 @@ void _paintSquare(
   Canvas canvas,
   _Square square, {
   required Offset position,
-  required double progress,
+  required Burst burst,
 }) {
-  final fade = 1 - Curves.easeInQuad.transform(progress);
   canvas
     ..save()
     ..translate(position.dx, position.dy)
-    ..rotate(square.angle + square.spin * Curves.easeOut.transform(progress))
+    ..rotate(square.angle + square.spin * burst.turn)
     ..drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCircle(center: .zero, radius: square.size / 2),
         const .circular(3),
       ),
-      Paint()..color = square.color.withValues(alpha: fade),
+      Paint()..color = square.color.withValues(alpha: burst.opacity),
     )
     ..restore();
 }

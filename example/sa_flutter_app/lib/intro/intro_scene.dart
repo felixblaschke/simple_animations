@@ -38,8 +38,14 @@ class const IntroScene({
                   CustomPaint(
                     painter: IntroEffectsPainter(
                       charge: script.charge.from(movie),
-                      shockwave: script.shockwave.from(movie),
-                      explosion: script.explosion.from(movie),
+                      shockwaves: [
+                        for (final shockwave in script.shockwaves)
+                          (
+                            radius: shockwave.radius.from(movie),
+                            opacity: shockwave.opacity.from(movie),
+                          ),
+                      ],
+                      explosion: _burst(script.explosion),
                     ),
                   ),
                   Transform.scale(
@@ -123,9 +129,16 @@ class const IntroScene({
     );
   }
 
+  Burst _burst(BurstProperties properties) => (
+    time: properties.time.from(movie),
+    travel: properties.travel.from(movie),
+    turn: properties.turn.from(movie),
+    opacity: properties.opacity.from(movie),
+  );
+
   Widget _buildBadge() {
     return CustomPaint(
-      painter: ConfettiPainter(progress: script.confetti.from(movie)),
+      painter: ConfettiPainter(_burst(script.confetti)),
       child: Opacity(
         opacity: script.badgeOpacity.from(movie),
         child: Transform.rotate(

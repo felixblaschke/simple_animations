@@ -15,10 +15,14 @@ class const RocketScene({
   /// Values between 0.0 and 1.0.
   required final double flame,
   required final double shake,
-  required final double smoke,
+  required final double smokeSpread,
+  required final double smokeOpacity,
   required final double altitude,
   required final double rotation,
   required final Color sky,
+
+  /// How visible the stars are, between 0.0 and 1.0.
+  required final double stars,
   super.key,
 }) extends StatelessWidget {
   @override
@@ -66,10 +70,7 @@ class _RocketPainter(final RocketScene scene) extends CustomPainter {
   }
 
   void _paintStars(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.white.withValues(
-        alpha: Curves.easeIn.transform(scene.altitude),
-      );
+    final paint = Paint()..color = Colors.white.withValues(alpha: scene.stars);
     for (final star in _stars) {
       final y = (star.dy + scene.altitude * 0.3) % 1;
       canvas.drawCircle(
@@ -141,11 +142,11 @@ class _RocketPainter(final RocketScene scene) extends CustomPainter {
   }
 
   void _paintSmoke(Canvas canvas, Offset ground, double reach) {
-    if (scene.smoke == 0 || scene.smoke == 1) return;
+    final spread = scene.smokeSpread;
+    if (spread == 0 || spread == 1) return;
 
-    final spread = Curves.easeOut.transform(scene.smoke);
     final paint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.9 * (1 - scene.smoke));
+      ..color = Colors.white.withValues(alpha: scene.smokeOpacity);
     for (final puff in _puffs) {
       canvas.drawCircle(
         ground +

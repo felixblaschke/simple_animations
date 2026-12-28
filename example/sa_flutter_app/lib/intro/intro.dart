@@ -19,6 +19,13 @@ class const Intro({
 
 class _IntroState extends State<Intro> {
   final _movie = IntroMovie();
+
+  /// Flies through the title while it fades out.
+  static final _exit = MovieTween()
+    ..scene(duration: const Duration(milliseconds: 650))
+        .tween('opacity', Tween(begin: 1.0, end: 0.0), curve: Curves.easeIn)
+        .tween('scale', Tween(begin: 1.0, end: 8.0), curve: Curves.easeInCubic);
+
   var _isLeaving = false;
 
   void _leave() {
@@ -35,18 +42,14 @@ class _IntroState extends State<Intro> {
       child: Semantics(
         label: 'Simple Animations Example App',
         excludeSemantics: true,
-        // Fly through the title when leaving
-        child: CustomAnimationBuilder<double>(
+        child: CustomAnimationBuilder<Movie>(
           control: _isLeaving ? .play : .stop,
-          tween: Tween(begin: 0.0, end: 1.0),
-          duration: const Duration(milliseconds: 650),
+          tween: _exit,
+          duration: _exit.duration,
           onCompleted: widget.onGone,
-          builder: (context, value, child) => Opacity(
-            opacity: 1 - Curves.easeIn.transform(value),
-            child: Transform.scale(
-              scale: 1 + 7 * Curves.easeInCubic.transform(value),
-              child: child,
-            ),
+          builder: (context, exit, child) => Opacity(
+            opacity: exit.get('opacity'),
+            child: Transform.scale(scale: exit.get('scale'), child: child),
           ),
           child: PlayAnimationBuilder<Movie>(
             tween: _movie.tween,

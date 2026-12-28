@@ -12,10 +12,12 @@ class RocketScript {
 
   final flame = MovieTweenProperty<double>();
   final shake = MovieTweenProperty<double>();
-  final smoke = MovieTweenProperty<double>();
+  final smokeSpread = MovieTweenProperty<double>();
+  final smokeOpacity = MovieTweenProperty<double>();
   final altitude = MovieTweenProperty<double>();
   final rotation = MovieTweenProperty<double>();
   final sky = MovieTweenProperty<Color?>();
+  final stars = MovieTweenProperty<double>();
 
   late final Map<String, MovieScene> scenes;
 
@@ -25,14 +27,21 @@ class RocketScript {
         .scene(begin: _ms(0), end: _ms(1200))
         .tween(flame, Tween(begin: 0.0, end: 1.0))
         .tween(shake, Tween(begin: 0.0, end: 1.0))
-        .tween(smoke, Tween(begin: 0.0, end: 1.0), shiftEnd: _ms(500));
+        .tween(
+          smokeSpread,
+          Tween(begin: 0.0, end: 1.0),
+          curve: Curves.easeOut,
+          shiftEnd: _ms(500),
+        )
+        .tween(smokeOpacity, Tween(begin: 0.9, end: 0.0), shiftEnd: _ms(500));
 
     // Scenes can be chained
     final liftoff = ignition
         .thenFor(duration: _ms(2000), curve: Curves.easeInOutCubic)
         .tween(altitude, Tween(begin: 0.0, end: 1.0))
         .tween(shake, Tween(begin: 1.0, end: 0.0))
-        .tween(sky, ColorTween(begin: daySky, end: nightSky));
+        .tween(sky, ColorTween(begin: daySky, end: nightSky))
+        .tween(stars, Tween(begin: 0.0, end: 1.0), shiftBegin: _ms(800));
 
     final flip = liftoff
         .thenFor(duration: _ms(1300), delay: _ms(100))
@@ -51,10 +60,18 @@ class RocketScript {
           curve: Curves.easeInOutCubic,
         )
         .tween(sky, ColorTween(begin: nightSky, end: daySky))
+        .tween(stars, Tween(begin: 1.0, end: 0.0), shiftEnd: _ms(-900))
         .tween(flame, Tween(begin: 1.0, end: 0.0), shiftBegin: _ms(2000))
         .tween(
-          smoke,
+          smokeSpread,
           Tween(begin: 0.0, end: 1.0),
+          curve: Curves.easeOut,
+          shiftBegin: _ms(1800),
+          shiftEnd: _ms(500),
+        )
+        .tween(
+          smokeOpacity,
+          Tween(begin: 0.9, end: 0.0),
           shiftBegin: _ms(1800),
           shiftEnd: _ms(500),
         );
@@ -101,10 +118,12 @@ class _RocketDemoState extends State<RocketDemo> with AnimationMixin {
             time: controller.value,
             flame: script.flame.from(movie),
             shake: script.shake.from(movie),
-            smoke: script.smoke.from(movie),
+            smokeSpread: script.smokeSpread.from(movie),
+            smokeOpacity: script.smokeOpacity.from(movie),
             altitude: script.altitude.from(movie),
             rotation: script.rotation.from(movie),
             sky: script.sky.from(movie)!,
+            stars: script.stars.from(movie),
           ),
         ),
         Timeline(

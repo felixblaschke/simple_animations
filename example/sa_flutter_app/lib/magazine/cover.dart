@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../brand.dart';
 import '../stories/stories.dart';
+import 'appear.dart';
 import 'cover_art.dart';
 import 'pager.dart';
 
@@ -71,10 +72,14 @@ class const _Contents() extends StatelessWidget {
             for (final (i, story) in stories.indexed)
               SizedBox(
                 width: constraints.maxWidth / columns,
-                child: _Teaser(
-                  story: story,
-                  page: i + 1,
-                  showsText: columns == 3 && isTall,
+                // One after another, as soon as the intro is almost gone
+                child: Appear(
+                  delay: Duration(milliseconds: 300 + 80 * i),
+                  child: _Teaser(
+                    story: story,
+                    page: i + 1,
+                    showsText: columns == 3 && isTall,
+                  ),
                 ),
               ),
           ],

@@ -31,30 +31,31 @@ class _CreatureDemoState extends State<CreatureDemo> with AnimationMixin {
     begin: 1.0,
     end: 1.12,
   ).chain(CurveTween(curve: Curves.easeInOut)).animate(breath);
-  late final eyes = Tween(
-    begin: 1.0,
-    end: 0.0,
-  ).chain(CurveTween(curve: const Interval(0.94, 1))).animate(blink);
   late final tilt = Tween(
     begin: 0.0,
     end: 1.0,
   ).chain(CurveTween(curve: Curves.easeInOut)).animate(sway);
-  late final height = TweenSequence([
-    TweenSequenceItem(
-      tween: Tween(
-        begin: 0.0,
-        end: 1.0,
-      ).chain(CurveTween(curve: Curves.easeOut)),
-      weight: 1,
-    ),
-    TweenSequenceItem(
-      tween: Tween(
-        begin: 1.0,
-        end: 0.0,
-      ).chain(CurveTween(curve: Curves.bounceOut)),
-      weight: 3,
-    ),
-  ]).animate(jump);
+  late final blinkMovie = blinking.animate(blink);
+  late final jumpMovie = jumping.animate(jump);
+
+  // Keeps the eyes open until the first scene begins
+  static final blinking = MovieTween()
+    ..scene(
+          begin: const Duration(milliseconds: 2100),
+          duration: const Duration(milliseconds: 100),
+        )
+        .tween('eyes', Tween(begin: 1.0, end: 0.0))
+        .thenFor(duration: const Duration(milliseconds: 100))
+        .tween('eyes', Tween(begin: 0.0, end: 1.0));
+
+  static final jumping = MovieTween()
+    ..scene(duration: const Duration(milliseconds: 275), curve: Curves.easeOut)
+        .tween('height', Tween(begin: 0.0, end: 1.0))
+        .thenFor(
+          duration: const Duration(milliseconds: 825),
+          curve: Curves.bounceOut,
+        )
+        .tween('height', Tween(begin: 1.0, end: 0.0));
 
   @override
   void initState() {
@@ -73,9 +74,7 @@ class _CreatureDemoState extends State<CreatureDemo> with AnimationMixin {
     widget.breathes
         ? breath.mirror(duration: const Duration(milliseconds: 1600))
         : breath.playReverse();
-    widget.blinks
-        ? blink.loop(duration: const Duration(milliseconds: 2300))
-        : blink.reset();
+    widget.blinks ? blink.loop(duration: blinking.duration) : blink.reset();
     widget.sways
         ? sway.mirror(duration: const Duration(milliseconds: 700))
         : sway.playReverse();
@@ -83,7 +82,7 @@ class _CreatureDemoState extends State<CreatureDemo> with AnimationMixin {
 
   void hop() => jump
     ..reset()
-    ..play(duration: const Duration(milliseconds: 1100));
+    ..play(duration: jumping.duration);
 
   @override
   Widget build(BuildContext context) {
@@ -91,9 +90,9 @@ class _CreatureDemoState extends State<CreatureDemo> with AnimationMixin {
       onTap: hop,
       child: Creature(
         size: size.value,
-        eyes: eyes.value,
+        eyes: blinkMovie.value.get('eyes'),
         tilt: tilt.value,
-        height: height.value,
+        height: jumpMovie.value.get('height'),
       ),
     );
   }

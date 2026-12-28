@@ -29,14 +29,6 @@ class IntroMovie {
       ).tween(flash, Tween(begin: 0.9, end: 0.0), curve: Curves.easeOut)
       ..scene(
         begin: _ms(_bang),
-        duration: _ms(1300),
-      ).tween(shockwave, Tween(begin: 0.0, end: 1.0))
-      ..scene(
-        begin: _ms(_bang),
-        duration: _ms(2600),
-      ).tween(explosion, Tween(begin: 0.0, end: 1.0))
-      ..scene(
-        begin: _ms(_bang),
         duration: _ms(900),
       ).tween(shake, Tween(begin: 1.0, end: 0.0), curve: Curves.easeOut)
       ..scene(
@@ -58,13 +50,34 @@ class IntroMovie {
         duration: _ms(500),
       ).tween(shake, Tween(begin: 0.6, end: 0.0), curve: Curves.easeOut)
       ..scene(
-        begin: _ms(_badge),
-        duration: _ms(1500),
-      ).tween(confetti, Tween(begin: 0.0, end: 1.0))
-      ..scene(
         begin: _ms(_badge + 100),
         duration: _ms(1000),
       ).tween(shine, Tween(begin: 0.0, end: 1.0), curve: Curves.easeInOut);
+
+    _addBurst(
+      explosion,
+      begin: _bang,
+      duration: 2600,
+      travelCurve: Curves.easeOutExpo,
+    );
+    _addBurst(
+      confetti,
+      begin: _badge,
+      duration: 1500,
+      travelCurve: Curves.easeOut,
+    );
+
+    // One shockwave follows the other, but all fade out at the same time
+    for (final (i, shockwave) in shockwaves.indexed) {
+      tween
+          .scene(begin: _ms(_bang + i * 150), end: _ms(_bang + 1300))
+          .tween(
+            shockwave.radius,
+            Tween(begin: 0.0, end: 1.0),
+            curve: Curves.easeOutCubic,
+          )
+          .tween(shockwave.opacity, Tween(begin: 1.0, end: 0.0));
+    }
 
     for (var i = 0; i < letterCount; i++) {
       final letter = LetterProperties();
@@ -120,6 +133,24 @@ class IntroMovie {
     }
   }
 
+  void _addBurst(
+    BurstProperties burst, {
+    required int begin,
+    required int duration,
+    required Curve travelCurve,
+  }) {
+    tween
+        .scene(begin: _ms(begin), duration: _ms(duration))
+        .tween(burst.time, Tween(begin: 0.0, end: 1.0))
+        .tween(burst.travel, Tween(begin: 0.0, end: 1.0), curve: travelCurve)
+        .tween(burst.turn, Tween(begin: 0.0, end: 1.0), curve: Curves.easeOut)
+        .tween(
+          burst.opacity,
+          Tween(begin: 1.0, end: 0.0),
+          curve: Curves.easeInQuad,
+        );
+  }
+
   static const _bang = 1000;
   static const _badge = 2750;
   static const _end = 4500;
@@ -131,15 +162,32 @@ class IntroMovie {
   final clock = MovieTweenProperty<double>();
   final charge = MovieTweenProperty<double>();
   final flash = MovieTweenProperty<double>();
-  final shockwave = MovieTweenProperty<double>();
-  final explosion = MovieTweenProperty<double>();
+  final shockwaves = [for (var i = 0; i < 3; i++) ShockwaveProperties()];
+  final explosion = BurstProperties();
   final shake = MovieTweenProperty<double>();
   final zoom = MovieTweenProperty<double>();
   final badgeScale = MovieTweenProperty<double>();
   final badgeOpacity = MovieTweenProperty<double>();
-  final confetti = MovieTweenProperty<double>();
+  final confetti = BurstProperties();
   final shine = MovieTweenProperty<double>();
   final letters = <LetterProperties>[];
+}
+
+/// The animated properties of a ring that spreads out.
+class ShockwaveProperties {
+  final radius = MovieTweenProperty<double>();
+  final opacity = MovieTweenProperty<double>();
+}
+
+/// The animated properties of many squares that fly apart.
+class BurstProperties {
+  /// Passes evenly. Gravity depends on it.
+  final time = MovieTweenProperty<double>();
+
+  /// How far the squares are away from the center.
+  final travel = MovieTweenProperty<double>();
+  final turn = MovieTweenProperty<double>();
+  final opacity = MovieTweenProperty<double>();
 }
 
 /// The animated properties of a single letter.
